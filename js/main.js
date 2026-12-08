@@ -52,15 +52,25 @@ function resolveInitialRoute() {
   const redirectPage = urlParams.get('p');
   let targetPage = 'home';
   let targetParam = null;
-  const validPages = new Set(['home', 'sessions', 'projects', 'whiteboard', 'about', 'session-detail', 'project-detail']);
+  const validPages = new Set(['home', 'sessions', 'projects', 'whiteboard', 'about', 'session-detail', 'project-detail', 'iti-detail']);
 
   if (redirectPage) {
     const base = globalThis.BASE_PATH || '/';
     const projectMatch = /^project\/(.+)$/.exec(redirectPage);
+    const sessionMatch = /^session\/(.+)$/.exec(redirectPage);
+    const itiMatch = /^iti\/(.+)$/.exec(redirectPage);
     if (projectMatch) {
       targetPage = 'project-detail';
       targetParam = decodeURIComponent(projectMatch[1]);
       globalThis.history.replaceState(null, null, base + 'project/' + encodeURIComponent(targetParam));
+    } else if (sessionMatch) {
+      targetPage = 'session-detail';
+      targetParam = decodeURIComponent(sessionMatch[1]);
+      globalThis.history.replaceState(null, null, base + 'session/' + encodeURIComponent(targetParam));
+    } else if (itiMatch) {
+      targetPage = 'iti-detail';
+      targetParam = decodeURIComponent(itiMatch[1]);
+      globalThis.history.replaceState(null, null, base + 'iti/' + encodeURIComponent(targetParam));
     } else if (validPages.has(redirectPage)) {
       targetPage = redirectPage;
       globalThis.history.replaceState(null, null, base + redirectPage);
@@ -72,6 +82,12 @@ function resolveInitialRoute() {
 
     if (routeSegments.length >= 2 && routeSegments.at(-2) === 'project') {
       targetPage = 'project-detail';
+      targetParam = decodeURIComponent(routeSegments.at(-1));
+    } else if (routeSegments.length >= 2 && routeSegments.at(-2) === 'session') {
+      targetPage = 'session-detail';
+      targetParam = decodeURIComponent(routeSegments.at(-1));
+    } else if (routeSegments.length >= 2 && routeSegments.at(-2) === 'iti') {
+      targetPage = 'iti-detail';
       targetParam = decodeURIComponent(routeSegments.at(-1));
     } else {
       const pathSegment = routeSegments.pop();
@@ -98,30 +114,17 @@ async function init() {
   }
 
   globalThis.initTheme();
-  console.log('[init] Loading sessions and projects...');
-  await Promise.all([loadSessions(), loadProjects()]);
-  console.log('[init] Data loaded — PROJECTS:', PROJECTS.length, ', SESSIONS:', Object.keys(SESSIONS).length);
-
-  // Sort successfully loaded sessions and reconstruct SITE.sessions array for backward compatibility
-  const loadedSessions = Object.values(SESSIONS).sort((a, b) => {
-    const gA = Number.parseInt(a._grade.replace('grade-', '')) || 0;
-    const gB = Number.parseInt(b._grade.replace('grade-', '')) || 0;
-    if (gA !== gB) return gA - gB;
-    return a.number - b.number;
-  });
-
-  SITE.sessions = loadedSessions.map(s => ({
-    id: s.id,
-    number: s.number,
-    file: `sessions/${s._grade}/${s.number}session.json`
-  }));
-
-  renderHome();
-  renderSessionsList();
-  renderAbout();
-
+  console.log('[init] Loading curriculum and projects...');
   const { targetPage: initialPage, targetParam } = resolveInitialRoute();
   let targetPage = initialPage;
+
+  await Promise.all([
+    typeof loadUnifiedCurriculum === 'function' ? loadUnifiedCurriculum() : Promise.resolve(),
+    typeof loadItiData === 'function' ? loadItiData() : Promise.resolve(),
+    loadProjects(),
+    targetPage === 'session-detail' ? loadSessions() : Promise.resolve()
+  ]);
+  console.log('[init] Data loaded — PROJECTS:', PROJECTS.length);
 
   if (targetPage === 'project-detail') {
     currentProject = PROJECTS.find(p => p.id === targetParam); // NOSONAR
@@ -131,6 +134,20 @@ async function init() {
       return;
     } else {
       targetPage = 'projects';
+    }
+  } else if (targetPage === 'session-detail') {
+    currentSession = SESSIONS[targetParam] || Object.values(SESSIONS).find(s => s.id === targetParam || String(s.number) === targetParam);
+    if (currentSession) {
+      console.log('[init] Showing session-detail for:', targetParam);
+      await showPage(targetPage, targetParam);
+      return;
+    } else {
+      targetPage = 'sessions';
+    }
+  } else if (targetPage === 'iti-detail') {
+    if (globalThis.openItiModule) {
+      await globalThis.openItiModule(targetParam);
+      return;
     }
   }
 
@@ -144,7 +161,7 @@ async function init() {
 // =============================================
 globalThis.addEventListener('popstate', () => {
   const pathSegments = globalThis.location.pathname.split('/').filter(Boolean);
-  const validPages = ['home', 'sessions', 'projects', 'whiteboard', 'about', 'session-detail', 'project-detail'];
+  const validPages = ['home', 'sessions', 'projects', 'whiteboard', 'about', 'session-detail', 'project-detail', 'iti-detail'];
 
   // Filter out the repo name (e.g. "vidya") from the path segments
   const repoIndex = pathSegments.indexOf('vidya');
@@ -155,6 +172,19 @@ globalThis.addEventListener('popstate', () => {
     currentProject = PROJECTS.find(p => p.id === targetParam);
     if (currentProject) {
       showPage('project-detail', targetParam);
+      return;
+    }
+  } else if (routeSegments.length >= 2 && routeSegments.at(-2) === 'session') {
+    const targetParam = decodeURIComponent(routeSegments.at(-1));
+    currentSession = SESSIONS[targetParam] || Object.values(SESSIONS).find(s => s.id === targetParam || String(s.number) === targetParam);
+    if (currentSession) {
+      showPage('session-detail', targetParam);
+      return;
+    }
+  } else if (routeSegments.length >= 2 && routeSegments.at(-2) === 'iti') {
+    const targetParam = decodeURIComponent(routeSegments.at(-1));
+    if (globalThis.openItiModule) {
+      globalThis.openItiModule(targetParam);
       return;
     }
   }
@@ -171,7 +201,10 @@ globalThis.addEventListener('popstate', () => {
 //  KEYBOARD NAV (Lightbox only)
 // =============================================
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'Escape') {
+    if (typeof closeLightbox === 'function') closeLightbox();
+    if (typeof closeCurriculumModal === 'function') closeCurriculumModal();
+  }
 });
 
 // =============================================
@@ -179,8 +212,9 @@ document.addEventListener('keydown', e => {
 // =============================================
 window.addEventListener('scroll', () => {
   const nav = document.getElementById('navbar');
-  if (nav) nav.style.background =
-    window.scrollY > 20 ? 'rgba(13,15,26,0.98)' : 'rgba(13,15,26,0.9)';
+  if (nav) {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }
 });
 
 // =============================================
@@ -191,7 +225,7 @@ document.addEventListener('DOMContentLoaded', init);
 // =============================================
 //  THEME TOGGLE
 // =============================================
-globalThis.initTheme = function() {
+globalThis.initTheme = function () {
   const saved = localStorage.getItem('vidya_theme') || 'dark';
   if (saved === 'light') {
     document.documentElement.dataset.theme = 'light';
@@ -200,7 +234,7 @@ globalThis.initTheme = function() {
   }
 };
 
-globalThis.toggleTheme = function() {
+globalThis.toggleTheme = function () {
   const isLight = document.documentElement.dataset.theme === 'light';
   if (isLight) {
     delete document.documentElement.dataset.theme;

@@ -2,14 +2,15 @@
 <html lang="en">
 
 <head>
+  <meta charset="UTF-8" />
   <script>
     document.write('<base href="' + (globalThis.location.pathname.includes('/vidya') ? '/vidya/' : '/') + '">');
   </script>
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>VIDYA DIGI Education</title>
+  <meta name="description" content="VIDYA DigiSpark - Digital Literacy &amp; Tinkering Curriculum Portal. A hands-on STEAM education program for electronics, Arduino, robotics, IoT, and 3D printing." />
   <script>
     // Automated Cache Busting: Appends a timestamp to force browsers to load fresh CSS
     const _v = Date.now();
@@ -20,7 +21,7 @@
   <meta name="theme-color" content="#FF6B35" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
     rel="stylesheet" />
 </head>
 
@@ -37,18 +38,18 @@
         <button onclick="showPage('sessions')" class="nav-link" data-page="sessions">Curriculum</button>
         <button onclick="window.location.href='assessment/'" class="nav-link">Assessment</button>
         <button onclick="showPage('projects')" class="nav-link" data-page="projects">Projects</button>
-        <button onclick="showPage('whiteboard')" class="nav-link" data-page="whiteboard">📟 Circuit Board</button>
+        <button onclick="showPage('whiteboard')" class="nav-link" data-page="whiteboard">Circuit Simulator</button>
         <button onclick="showPage('about')" class="nav-link" data-page="about">About</button>
         <button id="theme-toggle" class="nav-link" onclick="globalThis.toggleTheme()"
-          style="font-size: 1.1rem; padding: 6px 10px;">☀️</button>
+          style="font-size: 1.05rem; padding: 6px 10px;" aria-label="Toggle theme">☀️</button>
       </div>
-      <button class="nav-hamburger" onclick="toggleMobileMenu()">☰</button>
+      <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
     </div>
     <div class="nav-mobile" id="navMobile">
       <button onclick="showPage('home');toggleMobileMenu()">Home</button>
       <button onclick="showPage('sessions');toggleMobileMenu()">Curriculum</button>
       <button onclick="showPage('projects');toggleMobileMenu()">Projects</button>
-      <button onclick="showPage('whiteboard');toggleMobileMenu()">📟 Circuit Board</button>
+      <button onclick="showPage('whiteboard');toggleMobileMenu()">Circuit Simulator</button>
       <button onclick="window.location.href='assessment/'">Assessment</button>
       <button onclick="showPage('about');toggleMobileMenu()">About</button>
     </div>
@@ -77,7 +78,7 @@
       <p class="footer-copy"> A centralized platform for curriculum resources, lesson plans, assessments, project
         guides, and innovation
         activities.</p>
-      <p class="footer-copy"> For technical support, contact the Program Management Team.</P>
+      <p class="footer-copy"> For technical support, contact the Program Management Team.</p>
       <p class="footer-copy">© 2026 VIDYA India
 
         Version 1.0 | Internal Learning Platform
@@ -91,27 +92,15 @@
     _jsFiles.forEach(f => document.write(`<script src="${f}?v=${_v}">\x3C/script>`));
   </script>
 
-  <!-- Service Worker Registration (Cache-Busted) -->
+  <!-- Service Worker Registration -->
   <script>
     if ('serviceWorker' in navigator) {
       globalThis.addEventListener('load', () => {
-        // Cache-bust the SW file itself so browser always checks for updates
-        navigator.serviceWorker.register(`./sw.js?v=${_v}`)
+        navigator.serviceWorker.register('./sw.js')
           .then(reg => {
             console.log('Service Worker registered!', reg.scope);
-            // Check for updates periodically (every 60s)
-            setInterval(() => reg.update(), 60000);
           })
           .catch(err => console.log('Service Worker registration failed:', err));
-      });
-
-      // Auto-reload page when a new Service Worker takes control
-      let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-          refreshing = true;
-          globalThis.location.reload();
-        }
       });
     }
   </script>

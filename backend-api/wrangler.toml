@@ -10,5 +10,6 @@ node_compat = true
 # id = "YOUR_KV_NAMESPACE_ID"
 
 [vars]
-# Add your Discord Webhook URL here
-DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1533413070343241738/qzrUbXiDkzEU0YOZotATVsr8MUJnwLqOMG3ZV37ZVZ3zs1H_rHGsUB0bRZakWoSPnoFj"
+# Configure your Discord Webhook URL via `wrangler secret put DISCORD_WEBHOOK_URL` in production
+# or set it below for local testing (do not commit secret URLs to public repositories)
+DISCORD_WEBHOOK_URL = ""

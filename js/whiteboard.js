@@ -1,44 +1,60 @@
 // =============================================
-//  PCB BOARD SVG GRAPHICS Definitions (Silver Pins + Black Borders)
+//  VIDYA CIRCUIT BOARD SIMULATOR
 // =============================================
 const svgs = {
-    power_supply: `<svg width="140" height="100" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="120" height="80" rx="8" fill="#d0d0d0" stroke="#333" stroke-width="2"/><rect x="20" y="20" width="100" height="35" rx="4" fill="#111"/><circle cx="110" cy="70" r="10" fill="#333"/><rect x="38" y="85" width="14" height="15" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="88" y="85" width="14" height="15" fill="#e0e0e0" stroke="#000" stroke-width="2"/><circle cx="45" cy="75" r="6" fill="#ff2a3a"/><circle cx="95" cy="75" r="6" fill="#222"/><text x="45" y="102" font-family="sans-serif" font-size="12" fill="#000" text-anchor="middle" font-weight="bold">+</text><text x="95" y="102" font-family="sans-serif" font-size="12" fill="#000" text-anchor="middle" font-weight="bold">-</text></svg>`,
-    battery: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="0" width="12" height="12" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="83" y="0" width="12" height="12" fill="#e0e0e0" stroke="#000" stroke-width="2"/><circle cx="31" cy="0" r="5" fill="#ffffff"/><polygon points="83,0 89,-6 95,0" fill="#ffffff"/><rect x="5" y="12" width="110" height="103" rx="10" fill="#0f2b5c" stroke="#081836" stroke-width="2.5"/><rect x="5" y="12" width="110" height="28" rx="10" fill="#0056b3"/><text x="60" y="80" font-family="sans-serif" font-size="32" font-weight="bold" fill="white" text-anchor="middle">9V</text><text x="31" y="32" font-family="sans-serif" font-size="22" fill="white" text-anchor="middle" font-weight="bold">+</text><text x="89" y="32" font-family="sans-serif" font-size="22" fill="white" text-anchor="middle" font-weight="bold">-</text></svg>`,
-    led: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="60" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="80" y="60" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><path d="M 18 60 L 102 60 L 102 48 L 18 48 Z" fill="#800000"/><path d="M 18 48 C 18 -12 102 -12 102 48 Z" fill="#b30000" opacity="0.95"/><text x="35" y="108" font-family="sans-serif" font-size="26" fill="#ff4757" font-weight="bold" text-anchor="middle">+</text><text x="85" y="108" font-family="sans-serif" font-size="26" fill="#000" font-weight="bold" text-anchor="middle">-</text></svg>`,
-    led_active: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffcccc"/><stop offset="50%" stop-color="#ff0000"/><stop offset="100%" stop-color="#990000"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="3"/></filter></defs><rect x="30" y="60" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="80" y="60" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><path d="M 18 48 C 18 -12 102 -12 102 48 Z" fill="#ff0000" filter="url(#blur)" opacity="0.65"/><path d="M 18 60 L 102 60 L 102 48 L 18 48 Z" fill="#cc0000"/><path d="M 18 48 C 18 -12 102 -12 102 48 Z" fill="url(#glow)"/><path d="M 30 40 C 30 12 48 12 48 40 Z" fill="#ffffff" opacity="0.85"/><text x="35" y="108" font-family="sans-serif" font-size="26" fill="#ff4757" font-weight="bold" text-anchor="middle">+</text><text x="85" y="108" font-family="sans-serif" font-size="26" fill="#000" font-weight="bold" text-anchor="middle">-</text></svg>`,
-    motor: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="5" width="16" height="25" fill="#d0d0d0" stroke="#888" stroke-width="2"/><rect x="30" y="90" width="10" height="20" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="80" y="90" width="10" height="20" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="25" y="25" width="70" height="70" rx="6" fill="#e0e0e0" stroke="#a0a0a0" stroke-width="3"/><rect x="25" y="25" width="70" height="20" fill="#ffffff" opacity="0.5"/><line x1="35" y1="45" x2="85" y2="45" stroke="#999" stroke-width="2"/><line x1="35" y1="60" x2="85" y2="60" stroke="#999" stroke-width="2"/><line x1="35" y1="75" x2="85" y2="75" stroke="#999" stroke-width="2"/></svg>`,
-    ir_sensor: `<svg width="100" height="130" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="15" width="70" height="100" rx="8" fill="#0F3D7A" stroke="#082347" stroke-width="2.5"/><rect x="21" y="105" width="8" height="25" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="46" y="105" width="8" height="25" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="71" y="105" width="8" height="25" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="40" y="60" width="20" height="30" fill="#0056b3" rx="2"/><circle cx="50" cy="75" r="7" fill="#e0e0e0" stroke="#888" stroke-width="1"/><line x1="50" y1="68" x2="50" y2="82" stroke="#222" stroke-width="2"/><rect x="22" y="5" width="16" height="10" fill="#444"/><rect x="18" y="-12" width="24" height="22" fill="rgba(160, 196, 255, 0.4)" stroke="#a0c4ff" stroke-width="1" rx="3"/><path d="M 18 -12 C 18 -26 42 -26 42 -12 Z" fill="rgba(160, 196, 255, 0.4)" stroke="#a0c4ff" stroke-width="1"/><rect x="62" y="5" width="16" height="10" fill="#444"/><rect x="58" y="-12" width="24" height="22" fill="#0c0d10" rx="3" stroke="#222" stroke-width="1"/><path d="M 58 -12 C 58 -26 82 -26 82 -12 Z" fill="#0c0d10" stroke="#222" stroke-width="1"/><circle cx="25" cy="40" r="5" fill="#444"/><text x="25" y="102" font-family="sans-serif" font-size="10" fill="#ddd" font-weight="bold" text-anchor="middle">V</text><text x="50" y="102" font-family="sans-serif" font-size="10" fill="#ddd" font-weight="bold" text-anchor="middle">G</text><text x="75" y="102" font-family="sans-serif" font-size="10" fill="#ddd" font-weight="bold" text-anchor="middle">S</text></svg>`,
-    ldr: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="21" y="55" width="8" height="35" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="71" y="55" width="8" height="35" fill="#e0e0e0" stroke="#000" stroke-width="2"/><circle cx="50" cy="35" r="30" fill="#d0d0d0" stroke="#a0a0a0" stroke-width="3"/><path d="M 30 35 Q 35 20 40 35 T 50 35 T 60 35 T 70 35" fill="none" stroke="#cc0000" stroke-width="3"/></svg>`,
-    potentiometer: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="55" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="80" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="15" y="15" width="90" height="80" rx="6" fill="#0F3D7A" stroke="#082347" stroke-width="2"/><circle cx="60" cy="55" r="35" fill="#e0e0e0" stroke="#a0a0a0" stroke-width="3"/></svg>`,
-    buzzer: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="80" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><circle cx="60" cy="50" r="45" fill="#222" stroke="#444" stroke-width="2"/><circle cx="60" cy="50" r="30" fill="#111" stroke="#333" stroke-width="1.5"/><circle cx="60" cy="50" r="10" fill="#444"/><circle cx="60" cy="50" r="4" fill="#000"/></svg>`,
-    bulb: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="70" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="35" y="60" width="50" height="20" fill="#d0d0d0" stroke="#888" stroke-width="2" rx="3"/><path d="M 25 35 C 25 -10 95 -10 95 35 C 95 55 80 60 80 65 L 40 65 C 40 60 25 55 25 35 Z" fill="#444" stroke="#666" stroke-width="2" opacity="0.6"/><path d="M 45 45 L 50 30 L 70 30 L 75 45" fill="none" stroke="#888" stroke-width="2"/></svg>`,
-    bulb_active: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bulbglow" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#fff5cc"/><stop offset="50%" stop-color="#ffcc00"/><stop offset="100%" stop-color="#cc8800"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="3"/></filter></defs><rect x="40" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="70" y="80" width="10" height="30" fill="#e0e0e0" stroke="#000" stroke-width="2"/><rect x="35" y="60" width="50" height="20" fill="#d0d0d0" stroke="#888" stroke-width="2" rx="3"/><path d="M 25 35 C 25 -10 95 -10 95 35 C 95 55 80 60 80 65 L 40 65 C 40 60 25 55 25 35 Z" fill="url(#bulbglow)" opacity="0.75" filter="url(#blur)"/><path d="M 25 35 C 25 -10 95 -10 95 35 C 95 55 80 60 80 65 L 40 65 C 40 60 25 55 25 35 Z" fill="url(#bulbglow)" stroke="#ffcc00" stroke-width="2.5"/><path d="M 45 45 L 50 30 L 70 30 L 75 45" fill="none" stroke="#fff" stroke-width="2.5"/></svg>`
+    power_supply: `<svg width="140" height="100" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="psuBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs><rect x="8" y="8" width="124" height="80" rx="10" fill="url(#psuBody)" stroke="#334155" stroke-width="2.5"/><rect x="18" y="18" width="104" height="36" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><circle cx="110" cy="70" r="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><line x1="110" y1="70" x2="115" y2="63" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><rect x="38" y="84" width="14" height="16" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="88" y="84" width="14" height="16" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><circle cx="45" cy="73" r="7" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="95" cy="73" r="7" fill="#1e293b" stroke="#020617" stroke-width="1.5"/><text x="45" y="97" font-family="sans-serif" font-size="11" fill="#ef4444" text-anchor="middle" font-weight="bold">+</text><text x="95" y="97" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="bold">-</text></svg>`,
+    battery: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="batBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="batCap" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect x="28" y="2" width="14" height="14" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="78" y="2" width="14" height="14" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="10" y="16" width="100" height="96" rx="12" fill="url(#batBody)" stroke="#1e293b" stroke-width="2.5"/><rect x="10" y="16" width="100" height="28" rx="10" fill="url(#batCap)"/><text x="60" y="78" font-family="sans-serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">9V</text><text x="60" y="96" font-family="sans-serif" font-size="10" font-weight="700" fill="#93c5fd" text-anchor="middle">ALKALINE</text><text x="35" y="36" font-family="sans-serif" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">+</text><text x="85" y="36" font-family="sans-serif" font-size="20" fill="#1e293b" text-anchor="middle" font-weight="bold">-</text></svg>`,
+    switch_off: `<svg width="100" height="70" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="31" width="18" height="8" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="82" y="31" width="18" height="8" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="18" y="16" width="64" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2.5"/><circle cx="28" cy="35" r="5" fill="#94a3b8"/><circle cx="72" cy="35" r="5" fill="#94a3b8"/><line x1="28" y1="35" x2="66" y2="18" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="18" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/></svg>`,
+    switch_on: `<svg width="100" height="70" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="31" width="18" height="8" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="82" y="31" width="18" height="8" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="18" y="16" width="64" height="38" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/><circle cx="28" cy="35" r="5" fill="#10b981"/><circle cx="72" cy="35" r="5" fill="#10b981"/><line x1="28" y1="35" x2="72" y2="35" stroke="#00ff88" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="35" r="4" fill="#ffffff"/></svg>`,
+    led: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="60" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="80" y="60" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><path d="M 18 60 L 102 60 L 102 48 L 18 48 Z" fill="#7f1d1d"/><path d="M 22 48 C 22 -8 98 -8 98 48 Z" fill="#b91c1c" opacity="0.92" stroke="#450a0a" stroke-width="2"/><path d="M 34 38 C 34 16 48 16 48 38 Z" fill="#ffffff" opacity="0.25"/><text x="35" y="108" font-family="sans-serif" font-size="22" fill="#ef4444" font-weight="bold" text-anchor="middle">+</text><text x="85" y="108" font-family="sans-serif" font-size="22" fill="#64748b" font-weight="bold" text-anchor="middle">-</text></svg>`,
+    resistor: `<svg width="120" height="60" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="27" width="120" height="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><path d="M 22 17 L 98 17 C 104 17 104 43 98 43 L 22 43 C 16 43 16 17 22 17 Z" fill="#e2b488" stroke="#92623a" stroke-width="2.5"/><rect x="35" y="17" width="7" height="26" fill="#dc2626"/><rect x="52" y="17" width="7" height="26" fill="#dc2626"/><rect x="69" y="17" width="7" height="26" fill="#78350f"/><rect x="86" y="17" width="5" height="26" fill="#ca8a04"/></svg>`,
+    motor: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="5" width="16" height="25" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><rect x="30" y="90" width="10" height="22" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="80" y="90" width="10" height="22" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="25" y="25" width="70" height="70" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><rect x="25" y="25" width="70" height="18" rx="6" fill="#ffffff" opacity="0.55"/><line x1="35" y1="48" x2="85" y2="48" stroke="#64748b" stroke-width="2"/><line x1="35" y1="62" x2="85" y2="62" stroke="#64748b" stroke-width="2"/><line x1="35" y1="76" x2="85" y2="76" stroke="#64748b" stroke-width="2"/></svg>`,
+    ir_sensor: `<svg width="100" height="130" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="15" width="70" height="100" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5"/><rect x="21" y="105" width="8" height="25" rx="1.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="46" y="105" width="8" height="25" rx="1.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="71" y="105" width="8" height="25" rx="1.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="40" y="60" width="20" height="28" fill="#0284c7" rx="3"/><circle cx="50" cy="74" r="7" fill="#e2e8f0" stroke="#475569" stroke-width="1"/><line x1="50" y1="67" x2="50" y2="81" stroke="#0f172a" stroke-width="2"/><rect x="22" y="5" width="16" height="10" fill="#334155"/><rect x="18" y="-10" width="24" height="20" fill="rgba(147, 197, 253, 0.55)" stroke="#93c5fd" stroke-width="1.5" rx="4"/><rect x="62" y="5" width="16" height="10" fill="#334155"/><rect x="58" y="-10" width="24" height="20" fill="#0f172a" rx="4" stroke="#475569" stroke-width="1.5"/><circle cx="25" cy="40" r="5" fill="#334155"/><text x="25" y="100" font-family="sans-serif" font-size="9" fill="#ffffff" font-weight="bold" text-anchor="middle">V</text><text x="50" y="100" font-family="sans-serif" font-size="9" fill="#ffffff" font-weight="bold" text-anchor="middle">G</text><text x="75" y="100" font-family="sans-serif" font-size="9" fill="#ffffff" font-weight="bold" text-anchor="middle">S</text></svg>`,
+    ldr: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="21" y="55" width="8" height="35" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="71" y="55" width="8" height="35" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><circle cx="50" cy="35" r="30" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/><circle cx="50" cy="35" r="24" fill="#fef3c7"/><path d="M 30 35 Q 35 20 40 35 T 50 35 T 60 35 T 70 35" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    potentiometer: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="55" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="80" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="15" y="15" width="90" height="76" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="60" cy="53" r="32" fill="#cbd5e1" stroke="#475569" stroke-width="3"/></svg>`,
+    buzzer: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="80" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><circle cx="60" cy="50" r="44" fill="#1e293b" stroke="#475569" stroke-width="2.5"/><circle cx="60" cy="50" r="30" fill="#0f172a" stroke="#334155" stroke-width="1.5"/><circle cx="60" cy="50" r="10" fill="#64748b"/><circle cx="60" cy="50" r="4" fill="#020617"/><text x="35" y="108" font-family="sans-serif" font-size="14" fill="#ef4444" font-weight="bold" text-anchor="middle">+</text><text x="85" y="108" font-family="sans-serif" font-size="14" fill="#64748b" font-weight="bold" text-anchor="middle">-</text></svg>`,
+    bulb: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="70" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="35" y="60" width="50" height="22" fill="#cbd5e1" stroke="#64748b" stroke-width="2" rx="4"/><path d="M 25 35 C 25 -10 95 -10 95 35 C 95 55 80 60 80 65 L 40 65 C 40 60 25 55 25 35 Z" fill="rgba(148,163,184,0.3)" stroke="#64748b" stroke-width="2.5"/><path d="M 45 45 L 50 30 L 70 30 L 75 45" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+    bulb_active: `<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bulbglow" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient></defs><rect x="40" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="70" y="80" width="10" height="30" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><rect x="35" y="60" width="50" height="22" fill="#cbd5e1" stroke="#64748b" stroke-width="2" rx="4"/><path d="M 25 35 C 25 -10 95 -10 95 35 C 95 55 80 60 80 65 L 40 65 C 40 60 25 55 25 35 Z" fill="url(#bulbglow)" stroke="#eab308" stroke-width="2.5"/><path d="M 45 45 L 50 30 L 70 30 L 75 45" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+
+const LED_PALETTE = {
+    red: { body: '#7f1d1d', dome: '#b91c1c', glow: '#ff3b30', core: '#ffcccc', vf: 2.0 },
+    green: { body: '#14532d', dome: '#15803d', glow: '#00ff88', core: '#dcfce7', vf: 2.2 },
+    blue: { body: '#1e3a8a', dome: '#1d4ed8', glow: '#38bdf8', core: '#e0f2fe', vf: 3.0 },
+    yellow: { body: '#713f12', dome: '#ca8a04', glow: '#ffd600', core: '#fef9c3', vf: 2.1 },
+    white: { body: '#334155', dome: '#94a3b8', glow: '#ffffff', core: '#ffffff', vf: 3.2 }
 };
 
 const componentImages = {};
+const STORAGE_KEY_CIRCUIT = 'VIDYA_wb_circuit_v2';
+const STORAGE_KEY_SOUND = 'VIDYA_wb_sound';
+const STORAGE_KEY_BOARD = 'VIDYA_wb_board_theme';
 
 let wbCanvas = null;
 let wbCtx = null;
 let wbMode = 'move';
-let wbCurrentColor = '#F0F2FF';
+let wbCurrentColor = '#FF4757';
 let wbCurrentComp = '';
 let wbElements = [];
 let wbCurrentPath = null;
 let wbCurrentWire = null;
 let wbHoverPos = null;
+let wbHoverTerminal = null;
 let wbIsDrawing = false;
 let wbDraggingElement = null;
 let wbSelectedElement = null;
 let wbLastPos = null;
 let wbIsRunning = false;
+let wbShortCircuit = false;
 let wbAnimationFrame = null;
+let wbSoundEnabled = localStorage.getItem(STORAGE_KEY_SOUND) !== 'off';
+let wbBoardTheme = localStorage.getItem(STORAGE_KEY_BOARD) || 'auto'; // 'auto' | 'dark' | 'light'
 
-// Undo/Redo stacks
 let wbHistory = [];
 let wbHistoryIndex = -1;
 
 // =============================================
-//  WEB AUDIO SYNTHESIZER
+//  WEB AUDIO SYNTHESIZER (No Node Leaks + Mute)
 // =============================================
 let audioCtx = null;
 function getAudioContext() {
@@ -48,6 +64,7 @@ function getAudioContext() {
 }
 
 function playTone(freq, type, duration, volume = 0.1) {
+    if (!wbSoundEnabled) return;
     try {
         const ctx = getAudioContext();
         const osc = ctx.createOscillator();
@@ -63,56 +80,62 @@ function playTone(freq, type, duration, volume = 0.1) {
     } catch (e) { console.warn('playTone error:', e); }
 }
 
-const soundClick = () => playTone(600, 'sine', 0.08, 0.15);
+const soundClick = () => playTone(620, 'sine', 0.06, 0.12);
+const soundSwitchToggle = () => {
+    playTone(900, 'square', 0.03, 0.08);
+    setTimeout(() => playTone(480, 'sine', 0.04, 0.08), 25);
+};
 const soundSuccess = () => {
-    playTone(523.25, 'sine', 0.12, 0.1);
-    setTimeout(() => playTone(659.25, 'sine', 0.15, 0.1), 100);
+    playTone(523.25, 'sine', 0.1, 0.1);
+    setTimeout(() => playTone(659.25, 'sine', 0.13, 0.1), 85);
 };
 const soundStop = () => {
-    playTone(659.25, 'sine', 0.12, 0.1);
-    setTimeout(() => playTone(523.25, 'sine', 0.15, 0.1), 100);
+    playTone(659.25, 'sine', 0.1, 0.1);
+    setTimeout(() => playTone(523.25, 'sine', 0.13, 0.1), 85);
 };
 const soundBurn = () => {
+    if (!wbSoundEnabled) return;
     try {
         const ctx = getAudioContext();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(140, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.45);
-        gain.gain.setValueAtTime(0.35, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+        osc.frequency.setValueAtTime(160, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.42);
+        gain.gain.setValueAtTime(0.28, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.42);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.45);
+        osc.stop(ctx.currentTime + 0.42);
     } catch (e) { console.warn('soundBurn error:', e); }
 };
-const soundError = () => playTone(180, 'triangle', 0.2, 0.2);
+const soundError = () => playTone(180, 'triangle', 0.18, 0.18);
 
 let motorOsc = null;
+let motorTremolo = null;
 let motorGain = null;
 function startMotorHum() {
-    if (motorOsc) return;
+    if (!wbSoundEnabled || motorOsc) return;
     try {
         const ctx = getAudioContext();
         motorOsc = ctx.createOscillator();
         motorGain = ctx.createGain();
         motorOsc.type = 'sawtooth';
-        motorOsc.frequency.setValueAtTime(65, ctx.currentTime);
+        motorOsc.frequency.setValueAtTime(68, ctx.currentTime);
 
-        const tremolo = ctx.createOscillator();
+        motorTremolo = ctx.createOscillator();
         const tremoloGain = ctx.createGain();
-        tremolo.frequency.value = 14;
-        tremoloGain.gain.value = 9;
-        tremolo.connect(tremoloGain);
+        motorTremolo.frequency.value = 14;
+        tremoloGain.gain.value = 8;
+        motorTremolo.connect(tremoloGain);
         tremoloGain.connect(motorOsc.frequency);
 
-        motorGain.gain.setValueAtTime(0.08, ctx.currentTime);
+        motorGain.gain.setValueAtTime(0.055, ctx.currentTime);
         motorOsc.connect(motorGain);
         motorGain.connect(ctx.destination);
 
-        tremolo.start();
+        motorTremolo.start();
         motorOsc.start();
     } catch (e) { console.warn('startMotorHum error:', e); }
 }
@@ -123,27 +146,140 @@ function stopMotorHum() {
             const ctx = getAudioContext();
             motorGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
             const localOsc = motorOsc;
-            setTimeout(() => { localOsc.stop(); }, 120);
+            const localTrem = motorTremolo;
+            setTimeout(() => {
+                try { localOsc.stop(); } catch {}
+                try { localTrem?.stop(); } catch {}
+            }, 100);
         } catch (e) { console.warn('stopMotorHum error:', e); }
         motorOsc = null;
+        motorTremolo = null;
         motorGain = null;
     }
 }
 
+let buzzerOsc = null;
+let buzzerTremolo = null;
+let buzzerGain = null;
+function startBuzzerHum() {
+    if (!wbSoundEnabled || buzzerOsc) return;
+    try {
+        const ctx = getAudioContext();
+        buzzerOsc = ctx.createOscillator();
+        buzzerGain = ctx.createGain();
+        buzzerOsc.type = 'sine';
+        buzzerOsc.frequency.setValueAtTime(1400, ctx.currentTime);
+
+        buzzerTremolo = ctx.createOscillator();
+        const tremoloGain = ctx.createGain();
+        buzzerTremolo.frequency.value = 25;
+        tremoloGain.gain.value = 8;
+        buzzerTremolo.connect(tremoloGain);
+        tremoloGain.connect(buzzerOsc.frequency);
+
+        buzzerGain.gain.setValueAtTime(0.025, ctx.currentTime);
+        buzzerOsc.connect(buzzerGain);
+        buzzerGain.connect(ctx.destination);
+
+        buzzerTremolo.start();
+        buzzerOsc.start();
+    } catch (e) { console.warn('startBuzzerHum error:', e); }
+}
+
+function stopBuzzerHum() {
+    if (buzzerOsc) {
+        try {
+            const ctx = getAudioContext();
+            buzzerGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
+            const localOsc = buzzerOsc;
+            const localTrem = buzzerTremolo;
+            setTimeout(() => {
+                try { localOsc.stop(); } catch {}
+                try { localTrem?.stop(); } catch {}
+            }, 80);
+        } catch (e) { console.warn('stopBuzzerHum error:', e); }
+        buzzerOsc = null;
+        buzzerTremolo = null;
+        buzzerGain = null;
+    }
+}
+
+globalThis.wbToggleSound = () => {
+    wbSoundEnabled = !wbSoundEnabled;
+    localStorage.setItem(STORAGE_KEY_SOUND, wbSoundEnabled ? 'on' : 'off');
+    if (!wbSoundEnabled) {
+        stopMotorHum();
+        stopBuzzerHum();
+    } else if (wbIsRunning) {
+        simulateCircuit();
+    }
+    updateSoundBtnUI();
+    if (wbSoundEnabled) soundClick();
+};
+
+function updateSoundBtnUI() {
+    const btn = document.getElementById('wbSoundBtn');
+    if (!btn) return;
+    btn.innerHTML = wbSoundEnabled ? '🔊 Sound: On' : '🔇 Sound: Off';
+    btn.classList.toggle('muted', !wbSoundEnabled);
+}
+
 // =============================================
-//  UNDO / REDO
+//  BOARD THEME (Auto / Dark PCB / Light Paper)
 // =============================================
-globalThis.wbSaveState = () => {
-    wbHistory = wbHistory.slice(0, wbHistoryIndex + 1);
-    const snapshot = wbElements.map(el => {
+function isLightBoard() {
+    if (wbBoardTheme === 'light') return true;
+    if (wbBoardTheme === 'dark') return false;
+    return document.documentElement.dataset.theme === 'light';
+}
+
+globalThis.wbToggleBoardTheme = () => {
+    const order = ['auto', 'dark', 'light'];
+    wbBoardTheme = order[(order.indexOf(wbBoardTheme) + 1) % order.length];
+    localStorage.setItem(STORAGE_KEY_BOARD, wbBoardTheme);
+    applyBoardThemeUI();
+    wbRedraw();
+    soundClick();
+};
+
+function applyBoardThemeUI() {
+    const container = document.getElementById('wbCanvasContainer');
+    const btn = document.getElementById('wbBoardThemeBtn');
+    if (container) {
+        container.classList.toggle('board-light', isLightBoard());
+    }
+    if (btn) {
+        const labels = { auto: '🎨 Board: Auto', dark: '🌙 Board: Dark PCB', light: '☀️ Board: Paper' };
+        btn.innerHTML = labels[wbBoardTheme] || labels.auto;
+    }
+}
+
+// =============================================
+//  PERSISTENCE + UNDO / REDO
+// =============================================
+function serializeElements(list) {
+    return list.map(el => {
         const copy = { ...el };
-        if (el.type === 'freehand' || el.type === 'wire') {
-            copy.points = el.points.map(pt => ({ ...pt }));
-        }
+        delete copy.customImage;
+        delete copy._dragStartPos;
+        if (el.points) copy.points = el.points.map(pt => ({ ...pt }));
         return copy;
     });
-    wbHistory.push(snapshot);
+}
+
+function saveCircuitToStorage() {
+    try {
+        localStorage.setItem(STORAGE_KEY_CIRCUIT, JSON.stringify(serializeElements(wbElements)));
+    } catch (e) { console.warn('Failed to save circuit:', e); }
+}
+
+globalThis.wbSaveState = () => {
+    wbHistory = wbHistory.slice(0, wbHistoryIndex + 1);
+    wbHistory.push(serializeElements(wbElements));
+    if (wbHistory.length > 40) wbHistory.shift();
     wbHistoryIndex = wbHistory.length - 1;
+    saveCircuitToStorage();
+    updateStatusBar();
 };
 
 globalThis.wbUndo = () => {
@@ -152,8 +288,11 @@ globalThis.wbUndo = () => {
         restoreFromHistoryState(wbHistory[wbHistoryIndex]);
         wbSelectedElement = null;
         globalThis.wbUpdatePropertiesPanel?.();
+        saveCircuitToStorage();
         if (wbIsRunning) simulateCircuit();
         else wbRedraw();
+        updateStatusBar();
+        soundClick();
     }
 };
 
@@ -163,19 +302,19 @@ globalThis.wbRedo = () => {
         restoreFromHistoryState(wbHistory[wbHistoryIndex]);
         wbSelectedElement = null;
         globalThis.wbUpdatePropertiesPanel?.();
+        saveCircuitToStorage();
         if (wbIsRunning) simulateCircuit();
         else wbRedraw();
+        updateStatusBar();
+        soundClick();
     }
 };
 
 function restoreFromHistoryState(state) {
     wbElements = state.map(el => {
         const copy = { ...el };
-        if (el.type === 'freehand') {
-            copy.points = el.points.map(pt => ({ ...pt }));
-        } else if (el.type === 'wire') {
-            copy.points = el.points.map(pt => ({ ...pt }));
-        } else if (el.type === 'component' && el.compType === 'resistor') {
+        if (el.points) copy.points = el.points.map(pt => ({ ...pt }));
+        if (el.type === 'component' && el.compType === 'resistor') {
             globalThis.wbRegenerateResistorImage(copy);
         }
         return copy;
@@ -197,9 +336,68 @@ globalThis.wbRotateSelected = () => {
     if (wbSelectedElement?.type === 'component') {
         wbSelectedElement.rotation = ((wbSelectedElement.rotation || 0) + 90) % 360;
         wbSaveState();
+        soundClick();
         if (wbIsRunning) simulateCircuit();
         else wbRedraw();
     }
+};
+
+globalThis.wbDeleteSelected = () => {
+    if (!wbSelectedElement) return;
+    if (wbSelectedElement.compType === 'power_supply') {
+        soundError();
+        alertToast();
+        return;
+    }
+    const idx = wbElements.indexOf(wbSelectedElement);
+    if (idx > -1) {
+        wbElements.splice(idx, 1);
+        if (wbSelectedElement.type === 'component') {
+            const compId = wbSelectedElement.id;
+            wbElements = wbElements.filter(w => !(w.type === 'wire' && ((w.startTerm && w.startTerm.compId === compId) || (w.endTerm && w.endTerm.compId === compId))));
+        }
+        wbSelectedElement = null;
+        globalThis.wbUpdatePropertiesPanel?.();
+        wbSaveState();
+        soundClick();
+        if (wbIsRunning) simulateCircuit();
+        else wbRedraw();
+    }
+};
+
+globalThis.wbDeselect = () => {
+    wbSelectedElement = null;
+    globalThis.wbUpdatePropertiesPanel?.();
+    if (!wbIsRunning) wbRedraw();
+};
+
+globalThis.wbRepairSelected = () => {
+    if (wbSelectedElement?.type === 'component') {
+        wbSelectedElement.burned = false;
+        wbSelectedElement._justBurned = false;
+        wbSaveState();
+        soundSuccess();
+        if (wbIsRunning) simulateCircuit();
+        else wbRedraw();
+        globalThis.wbUpdatePropertiesPanel?.();
+    }
+};
+
+globalThis.wbToggleSelectedSwitch = () => {
+    if (wbSelectedElement?.compType === 'switch') {
+        wbSelectedElement.closed = !wbSelectedElement.closed;
+        soundSwitchToggle();
+        wbSaveState();
+        if (wbIsRunning) simulateCircuit();
+        else wbRedraw();
+        globalThis.wbUpdatePropertiesPanel?.();
+    }
+};
+
+globalThis.wbSetResistorPreset = (ohms) => {
+    const input = document.getElementById('wbResistorValue');
+    if (input) input.value = ohms;
+    globalThis.wbUpdateComponent();
 };
 
 function getComponentTerminals(el) {
@@ -212,6 +410,11 @@ function getComponentTerminals(el) {
         return [
             { name: '+', label: 'VCC (+)', ...getRotatedTerminal(el, -25, -50), el },
             { name: '-', label: 'GND (-)', ...getRotatedTerminal(el, 25, -50), el }
+        ];
+    } else if (el.compType === 'switch') {
+        return [
+            { name: '1', label: 'Pin 1', ...getRotatedTerminal(el, -45, 0), el },
+            { name: '2', label: 'Pin 2', ...getRotatedTerminal(el, 45, 0), el }
         ];
     } else if (el.compType === 'led') {
         return [
@@ -242,13 +445,13 @@ function getComponentTerminals(el) {
     } else if (el.compType === 'potentiometer') {
         return [
             { name: '1', label: 'Pin 1', ...getRotatedTerminal(el, -25, 50), el },
-            { name: 'W', label: 'Wiper', ...getRotatedTerminal(el, 0, 50), el },
+            { name: 'W', label: 'Wiper (OUT)', ...getRotatedTerminal(el, 0, 50), el },
             { name: '2', label: 'Pin 2', ...getRotatedTerminal(el, 25, 50), el }
         ];
     } else if (el.compType === 'buzzer') {
         return [
-            { name: '1', label: 'Terminal 1', ...getRotatedTerminal(el, -25, 40), el },
-            { name: '2', label: 'Terminal 2', ...getRotatedTerminal(el, 25, 40), el }
+            { name: '+', label: 'Positive (+)', ...getRotatedTerminal(el, -25, 40), el },
+            { name: '-', label: 'Negative (-)', ...getRotatedTerminal(el, 25, 40), el }
         ];
     } else if (el.compType === 'bulb') {
         return [
@@ -260,11 +463,9 @@ function getComponentTerminals(el) {
 }
 
 function getAllTerminals() {
-    let list = [];
+    const list = [];
     for (const el of wbElements) {
-        if (el.type === 'component') {
-            list.push(...getComponentTerminals(el));
-        }
+        if (el.type === 'component') list.push(...getComponentTerminals(el));
     }
     return list;
 }
@@ -301,24 +502,57 @@ function alertToast() {
     }
 }
 
-globalThis.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-        e.preventDefault();
-        globalThis.wbUndo();
-    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
-        e.preventDefault();
-        globalThis.wbRedo();
-    } else if (e.key === 'Escape') {
-        if (wbCurrentWire) {
-            wbCurrentWire = null;
-            wbIsDrawing = false;
-            wbRedraw();
+// Keyboard Shortcuts (scoped to active whiteboard page & non-input focus)
+if (!globalThis._wbKeyHandlerAttached) {
+    globalThis._wbKeyHandlerAttached = true;
+    globalThis.addEventListener('keydown', (e) => {
+        const wbPage = document.getElementById('page-whiteboard');
+        if (!wbPage || !wbPage.classList.contains('active')) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+            e.preventDefault();
+            globalThis.wbUndo();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+            e.preventDefault();
+            globalThis.wbRedo();
+        } else if (!isTyping && e.key.toLowerCase() === 'r' && wbSelectedElement) {
+            e.preventDefault();
+            globalThis.wbRotateSelected();
+        } else if (!isTyping && (e.key === 'Delete' || e.key === 'Backspace') && wbSelectedElement) {
+            e.preventDefault();
+            globalThis.wbDeleteSelected();
+        } else if (!isTyping && e.code === 'Space') {
+            e.preventDefault();
+            globalThis.wbToggleRun();
+        } else if (e.key === 'Escape') {
+            if (wbCurrentWire) {
+                wbCurrentWire = null;
+                wbIsDrawing = false;
+                wbRedraw();
+            } else {
+                wbCloseDropdowns();
+                wbDeselect();
+            }
         }
-    }
-});
+    });
+}
+
+function wbCloseDropdowns() {
+    const compList = document.getElementById('wbComponentList');
+    const compArrow = document.getElementById('wbCompArrow');
+    if (compList) compList.style.display = 'none';
+    if (compArrow) compArrow.innerText = '▼';
+
+    const presetList = document.getElementById('wbPresetList');
+    const presetArrow = document.getElementById('wbPresetArrow');
+    if (presetList) presetList.style.display = 'none';
+    if (presetArrow) presetArrow.innerText = '▼';
+}
 
 // =============================================
-//  CANVAS Initialization & Handlers
+//  CANVAS INITIALIZATION & HANDLERS
 // =============================================
 globalThis.initWhiteboard = () => {
     wbCanvas = document.getElementById('whiteboardCanvas');
@@ -333,21 +567,43 @@ globalThis.initWhiteboard = () => {
         }
     }
 
+    // Populate inline SVG previews in component palette
+    document.querySelectorAll('.wb-comp-preview[data-svg]').forEach(el => {
+        const key = el.dataset.svg;
+        if (svgs[key]) el.innerHTML = svgs[key];
+    });
+
     if (wbAnimationFrame) cancelAnimationFrame(wbAnimationFrame);
     wbIsRunning = false;
+    wbShortCircuit = false;
     stopMotorHum();
     stopBuzzerHum();
 
-    // Set default mode tabs and active player
-    activeKidIndex = 0;
-    activeTabMode = 'circuit';
+    updateSoundBtnUI();
+    applyBoardThemeUI();
 
-    // Load and render players
-    loadKidsProfiles();
-    renderKidsProfiles();
+    // Load saved circuit or default Power Supply
+    let loaded = null;
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY_CIRCUIT);
+        if (raw) loaded = JSON.parse(raw);
+    } catch (e) { console.warn('Failed to load saved circuit:', e); }
 
-    // Load active player's canvas states (both circuit and paint)
-    loadActivePlayerCanvasState();
+    if (Array.isArray(loaded) && loaded.length > 0) {
+        restoreFromHistoryState(loaded);
+    } else {
+        wbElements = [{
+            id: 'power_supply_1',
+            type: 'component',
+            compType: 'power_supply',
+            x: 125, y: 150,
+            voltage: 9,
+            currentLimit: 2,
+            rotation: 0
+        }];
+    }
+    wbHistory = [serializeElements(wbElements)];
+    wbHistoryIndex = 0;
 
     const resizeCanvas = () => {
         if (!wbCanvas?.parentElement) return;
@@ -363,7 +619,7 @@ globalThis.initWhiteboard = () => {
     }
     setTimeout(resizeCanvas, 50);
 
-    const getPos = (e) => {
+    const getPos = (e, snap = true) => {
         let clientX = e.clientX;
         let clientY = e.clientY;
         if (e.touches && e.touches.length > 0) {
@@ -374,27 +630,40 @@ globalThis.initWhiteboard = () => {
         let x = clientX - rect.left;
         let y = clientY - rect.top;
 
-        if (wbMode === 'component' || wbMode === 'wire' || wbMode === 'move') {
+        if (snap && (wbMode === 'component' || wbMode === 'wire' || wbMode === 'move')) {
             x = Math.round(x / 25) * 25;
             y = Math.round(y / 25) * 25;
         }
         return { x, y };
     };
 
-    const handleDown = (e) => { // NOSONAR
+    const handleDown = (e) => {
+        wbCloseDropdowns();
         const pos = getPos(e);
 
         if (wbIsRunning) {
             for (const el of wbElements) {
                 if (el.type === 'component' && el.compType === 'ir_sensor') {
                     const objPos = getAbsoluteObjPos(el);
-                    if (Math.hypot(objPos.x - pos.x, objPos.y - pos.y) < 18) {
+                    if (Math.hypot(objPos.x - pos.x, objPos.y - pos.y) < 20) {
                         wbDraggingElement = { type: 'ir_obj', sensor: el };
                         wbLastPos = pos;
                         wbIsDrawing = true;
                         return;
                     }
                 }
+            }
+            // Click a switch during simulation to toggle it!
+            const hit = getElementAt(pos);
+            if (hit?.type === 'component' && hit.compType === 'switch') {
+                hit.closed = !hit.closed;
+                wbSelectedElement = hit;
+                soundSwitchToggle();
+                simulateCircuit();
+                globalThis.wbUpdatePropertiesPanel?.();
+                saveCircuitToStorage();
+                updateStatusBar();
+                return;
             }
         }
 
@@ -411,7 +680,6 @@ globalThis.initWhiteboard = () => {
                 hitSomething = true;
             }
 
-            // Check dragging bend points for multi-segment wires
             if (!hitSomething) {
                 for (let i = wbElements.length - 1; i >= 0; i--) {
                     const w = wbElements[i];
@@ -433,6 +701,7 @@ globalThis.initWhiteboard = () => {
 
             if (!hitSomething) wbSelectedElement = null;
             globalThis.wbUpdatePropertiesPanel?.();
+            if (!wbIsRunning) wbRedraw();
 
         } else {
             wbSelectedElement = null;
@@ -440,10 +709,10 @@ globalThis.initWhiteboard = () => {
 
             if (wbMode === 'pen') {
                 wbIsDrawing = true;
-                const rawPos = { x: e.clientX - wbCanvas.getBoundingClientRect().left, y: e.clientY - wbCanvas.getBoundingClientRect().top };
-                wbCurrentPath = { type: 'freehand', color: wbCurrentColor, points: [rawPos] };
+                const rawPos = getPos(e, false);
+                wbCurrentPath = { type: 'freehand', color: isLightBoard() ? '#1e293b' : '#f1f5f9', points: [rawPos] };
             } else if (wbMode === 'wire') {
-                const term = findNearestTerminal(pos, 25);
+                const term = findNearestTerminal(pos, 26);
                 if (!wbCurrentWire) {
                     if (term) {
                         wbCurrentWire = {
@@ -454,20 +723,27 @@ globalThis.initWhiteboard = () => {
                             startTerm: { compId: term.el.id, name: term.name }
                         };
                         soundClick();
+                        updateStatusBar();
                     } else {
-                        soundError(); alertToast();
+                        soundError();
+                        alertToast();
                     }
                 } else if (term) {
-                    // Finish wire
-                    wbCurrentWire.points[wbCurrentWire.points.length - 1] = { x: term.x, y: term.y };
-                    wbCurrentWire.endTerm = { compId: term.el.id, name: term.name };
-                    wbElements.push(wbCurrentWire);
-                    wbCurrentWire = null;
-                    wbSetMode('move');
-                    soundSuccess();
-                    wbSaveState();
+                    if (term.el.id === wbCurrentWire.startTerm.compId && term.name === wbCurrentWire.startTerm.name) {
+                        // Clicking same pin cancels
+                        wbCurrentWire = null;
+                        soundClick();
+                    } else {
+                        wbCurrentWire.points[wbCurrentWire.points.length - 1] = { x: term.x, y: term.y };
+                        wbCurrentWire.endTerm = { compId: term.el.id, name: term.name };
+                        wbElements.push(wbCurrentWire);
+                        wbCurrentWire = null;
+                        wbSetMode('move');
+                        soundSuccess();
+                        wbSaveState();
+                        if (wbIsRunning) simulateCircuit();
+                    }
                 } else {
-                    // Add bend waypoint
                     wbCurrentWire.points[wbCurrentWire.points.length - 1] = { x: pos.x, y: pos.y };
                     wbCurrentWire.points.push({ x: pos.x, y: pos.y });
                     soundClick();
@@ -481,6 +757,13 @@ globalThis.initWhiteboard = () => {
                 if (wbCurrentComp === 'resistor') {
                     el.resistance = 220;
                     globalThis.wbRegenerateResistorImage?.(el);
+                } else if (wbCurrentComp === 'led') {
+                    el.ledColor = 'red';
+                } else if (wbCurrentComp === 'battery') {
+                    el.voltage = 9;
+                    el.currentLimit = 1.5;
+                } else if (wbCurrentComp === 'switch') {
+                    el.closed = false;
                 } else if (wbCurrentComp === 'ir_sensor') {
                     el.triggerDistance = 100;
                     el.objDistance = -80;
@@ -505,10 +788,11 @@ globalThis.initWhiteboard = () => {
         }
     };
 
-    const handleMove = (e) => { // NOSONAR
+    const handleMove = (e) => {
         if (e.cancelable) e.preventDefault();
         const pos = getPos(e);
         wbHoverPos = pos;
+        wbHoverTerminal = findNearestTerminal(pos, 26);
 
         if (wbDraggingElement?.type === 'ir_obj') {
             const sensor = wbDraggingElement.sensor;
@@ -532,24 +816,22 @@ globalThis.initWhiteboard = () => {
                 }
             }
         } else if (wbMode === 'pen' && wbCurrentPath && wbIsDrawing) {
-            const rawPos = { x: e.clientX - wbCanvas.getBoundingClientRect().left, y: e.clientY - wbCanvas.getBoundingClientRect().top };
+            const rawPos = getPos(e, false);
             wbCurrentPath.points.push(rawPos);
             if (!wbIsRunning) wbRedraw();
         } else if (wbMode === 'wire' && wbCurrentWire) {
-            const term = findNearestTerminal(pos, 25);
-            if (term) {
-                wbCurrentWire.points[wbCurrentWire.points.length - 1] = { x: term.x, y: term.y };
+            if (wbHoverTerminal) {
+                wbCurrentWire.points[wbCurrentWire.points.length - 1] = { x: wbHoverTerminal.x, y: wbHoverTerminal.y };
             } else {
                 wbCurrentWire.points[wbCurrentWire.points.length - 1] = { x: pos.x, y: pos.y };
             }
             if (!wbIsRunning) wbRedraw();
         } else if (!wbIsRunning) {
-            // Draw ghosts on move if not drawing
             wbRedraw();
         }
     };
 
-    const handleUp = (e) => {
+    const handleUp = () => {
         wbIsDrawing = false;
 
         if (wbDraggingElement?.type === 'ir_obj') {
@@ -579,34 +861,126 @@ globalThis.initWhiteboard = () => {
     wbCanvas.addEventListener('mousedown', handleDown);
     wbCanvas.addEventListener('mousemove', handleMove);
     wbCanvas.addEventListener('mouseup', handleUp);
-    wbCanvas.addEventListener('mouseout', handleUp);
+    wbCanvas.addEventListener('mouseout', () => { wbHoverTerminal = null; handleUp(); });
     wbCanvas.addEventListener('touchstart', handleDown, { passive: false });
     wbCanvas.addEventListener('touchmove', handleMove, { passive: false });
     wbCanvas.addEventListener('touchend', handleUp);
     wbCanvas.addEventListener('touchcancel', handleUp);
 
+    wbSetMode('move');
+    updateStatusBar();
     wbRedraw();
 };
 
-globalThis.wbSetMode = (mode, val) => {
+globalThis.wbSetMode = (mode, val, btn) => {
     if (wbCurrentWire) wbCurrentWire = null;
     wbMode = mode;
-    if (mode === 'pen' || mode === 'wire') wbCurrentColor = val;
+    if (mode === 'wire' && val) wbCurrentColor = val;
     if (mode === 'component') wbCurrentComp = val;
     if (mode !== 'move') {
         wbSelectedElement = null;
         globalThis.wbUpdatePropertiesPanel?.();
     }
+
+    // Update active button styling in toolbar
+    document.querySelectorAll('.wb-tool-btn').forEach(b => b.classList.remove('active'));
+    if (btn) {
+        btn.classList.add('active');
+    } else if (mode === 'move') {
+        document.getElementById('wbToolMove')?.classList.add('active');
+    } else if (mode === 'pen') {
+        document.getElementById('wbToolPen')?.classList.add('active');
+    } else if (mode === 'erase') {
+        document.getElementById('wbToolErase')?.classList.add('active');
+    }
+
+    updateStatusBar();
+    if (!wbIsRunning) wbRedraw();
 };
 
 globalThis.wbClear = () => {
-    wbElements = wbElements.filter(el => el.compType === 'power_supply'); // preserve power supply
+    wbElements = wbElements.filter(el => el.compType === 'power_supply');
     wbSelectedElement = null;
+    wbShortCircuit = false;
     stopMotorHum();
     stopBuzzerHum();
     wbSaveState();
     globalThis.wbUpdatePropertiesPanel?.();
     if (!wbIsRunning) wbRedraw();
+    soundClick();
+};
+
+// =============================================
+//  SAMPLE CIRCUIT PRESETS
+// =============================================
+globalThis.wbTogglePresetList = () => {
+    const list = document.getElementById('wbPresetList');
+    const arrow = document.getElementById('wbPresetArrow');
+    if (!list) return;
+    const isOpen = list.style.display !== 'none';
+    wbCloseDropdowns();
+    if (!isOpen) {
+        list.style.display = 'flex';
+        if (arrow) arrow.innerText = '▲';
+    }
+};
+
+globalThis.wbLoadPreset = (presetId) => {
+    wbCloseDropdowns();
+    const presets = {
+        led_basic: [
+            { id: 'psu_1', type: 'component', compType: 'power_supply', x: 125, y: 150, voltage: 9, currentLimit: 2, rotation: 0 },
+            { id: 'res_1', type: 'component', compType: 'resistor', x: 300, y: 150, resistance: 330, rotation: 0 },
+            { id: 'led_1', type: 'component', compType: 'led', x: 450, y: 200, ledColor: 'red', rotation: 0 },
+            { id: 'w1', type: 'wire', color: '#FF4757', startTerm: { compId: 'psu_1', name: '+' }, endTerm: { compId: 'res_1', name: '1' }, points: [{ x: 100, y: 200 }, { x: 100, y: 250 }, { x: 250, y: 250 }, { x: 250, y: 150 }] },
+            { id: 'w2', type: 'wire', color: '#FF4757', startTerm: { compId: 'res_1', name: '2' }, endTerm: { compId: 'led_1', name: '+' }, points: [{ x: 350, y: 150 }, { x: 425, y: 150 }, { x: 425, y: 225 }] },
+            { id: 'w3', type: 'wire', color: '#334155', startTerm: { compId: 'led_1', name: '-' }, endTerm: { compId: 'psu_1', name: '-' }, points: [{ x: 475, y: 225 }, { x: 475, y: 300 }, { x: 150, y: 300 }, { x: 150, y: 200 }] }
+        ],
+        switch_bulb: [
+            { id: 'bat_1', type: 'component', compType: 'battery', x: 150, y: 225, voltage: 9, currentLimit: 1.5, rotation: 0 },
+            { id: 'sw_1', type: 'component', compType: 'switch', x: 300, y: 125, closed: true, rotation: 0 },
+            { id: 'bulb_1', type: 'component', compType: 'bulb', x: 450, y: 200, ratedVoltage: 9, rotation: 0 },
+            { id: 'w1', type: 'wire', color: '#FF4757', startTerm: { compId: 'bat_1', name: '+' }, endTerm: { compId: 'sw_1', name: '1' }, points: [{ x: 125, y: 175 }, { x: 125, y: 125 }, { x: 255, y: 125 }] },
+            { id: 'w2', type: 'wire', color: '#00E676', startTerm: { compId: 'sw_1', name: '2' }, endTerm: { compId: 'bulb_1', name: '1' }, points: [{ x: 345, y: 125 }, { x: 435, y: 125 }, { x: 435, y: 240 }] },
+            { id: 'w3', type: 'wire', color: '#334155', startTerm: { compId: 'bulb_1', name: '2' }, endTerm: { compId: 'bat_1', name: '-' }, points: [{ x: 465, y: 240 }, { x: 465, y: 275 }, { x: 175, y: 275 }, { x: 175, y: 175 }] }
+        ],
+        ldr_lamp: [
+            { id: 'psu_1', type: 'component', compType: 'power_supply', x: 125, y: 150, voltage: 9, currentLimit: 2, rotation: 0 },
+            { id: 'ldr_1', type: 'component', compType: 'ldr', x: 300, y: 150, lightLevel: 90, rotation: 0 },
+            { id: 'led_1', type: 'component', compType: 'led', x: 450, y: 200, ledColor: 'yellow', rotation: 0 },
+            { id: 'w1', type: 'wire', color: '#FF4757', startTerm: { compId: 'psu_1', name: '+' }, endTerm: { compId: 'ldr_1', name: '1' }, points: [{ x: 100, y: 200 }, { x: 100, y: 250 }, { x: 275, y: 250 }, { x: 275, y: 200 }] },
+            { id: 'w2', type: 'wire', color: '#00E676', startTerm: { compId: 'ldr_1', name: '2' }, endTerm: { compId: 'led_1', name: '+' }, points: [{ x: 325, y: 200 }, { x: 325, y: 250 }, { x: 425, y: 250 }, { x: 425, y: 225 }] },
+            { id: 'w3', type: 'wire', color: '#334155', startTerm: { compId: 'led_1', name: '-' }, endTerm: { compId: 'psu_1', name: '-' }, points: [{ x: 475, y: 225 }, { x: 475, y: 300 }, { x: 150, y: 300 }, { x: 150, y: 200 }] }
+        ],
+        ir_alarm: [
+            { id: 'psu_1', type: 'component', compType: 'power_supply', x: 125, y: 150, voltage: 5, currentLimit: 2, rotation: 0 },
+            { id: 'ir_1', type: 'component', compType: 'ir_sensor', x: 300, y: 200, triggerDistance: 110, objDistance: -75, rotation: 0 },
+            { id: 'buz_1', type: 'component', compType: 'buzzer', x: 475, y: 200, rotation: 0 },
+            { id: 'w1', type: 'wire', color: '#FF4757', startTerm: { compId: 'psu_1', name: '+' }, endTerm: { compId: 'ir_1', name: 'VCC' }, points: [{ x: 100, y: 200 }, { x: 100, y: 275 }, { x: 275, y: 275 }, { x: 275, y: 250 }] },
+            { id: 'w2', type: 'wire', color: '#334155', startTerm: { compId: 'ir_1', name: 'GND' }, endTerm: { compId: 'psu_1', name: '-' }, points: [{ x: 300, y: 250 }, { x: 300, y: 300 }, { x: 150, y: 300 }, { x: 150, y: 200 }] },
+            { id: 'w3', type: 'wire', color: '#00E676', startTerm: { compId: 'ir_1', name: 'OUT' }, endTerm: { compId: 'buz_1', name: '+' }, points: [{ x: 325, y: 250 }, { x: 325, y: 275 }, { x: 450, y: 275 }, { x: 450, y: 240 }] },
+            { id: 'w4', type: 'wire', color: '#334155', startTerm: { compId: 'buz_1', name: '-' }, endTerm: { compId: 'psu_1', name: '-' }, points: [{ x: 500, y: 240 }, { x: 500, y: 300 }, { x: 150, y: 300 }, { x: 150, y: 200 }] }
+        ],
+        pot_motor: [
+            { id: 'psu_1', type: 'component', compType: 'power_supply', x: 125, y: 150, voltage: 9, currentLimit: 2, rotation: 0 },
+            { id: 'pot_1', type: 'component', compType: 'potentiometer', x: 300, y: 175, knobValue: 80, rotation: 0 },
+            { id: 'mot_1', type: 'component', compType: 'motor', x: 475, y: 175, rotation: 0 },
+            { id: 'w1', type: 'wire', color: '#FF4757', startTerm: { compId: 'psu_1', name: '+' }, endTerm: { compId: 'pot_1', name: '1' }, points: [{ x: 100, y: 200 }, { x: 100, y: 275 }, { x: 275, y: 275 }, { x: 275, y: 225 }] },
+            { id: 'w2', type: 'wire', color: '#00E676', startTerm: { compId: 'pot_1', name: 'W' }, endTerm: { compId: 'mot_1', name: '1' }, points: [{ x: 300, y: 225 }, { x: 300, y: 275 }, { x: 450, y: 275 }, { x: 450, y: 225 }] },
+            { id: 'w3', type: 'wire', color: '#334155', startTerm: { compId: 'mot_1', name: '2' }, endTerm: { compId: 'psu_1', name: '-' }, points: [{ x: 500, y: 225 }, { x: 500, y: 300 }, { x: 150, y: 300 }, { x: 150, y: 200 }] }
+        ]
+    };
+
+    const chosen = presets[presetId];
+    if (!chosen) return;
+    restoreFromHistoryState(chosen);
+    wbSelectedElement = null;
+    wbShortCircuit = false;
+    wbSaveState();
+    soundSuccess();
+    globalThis.wbUpdatePropertiesPanel?.();
+    if (wbIsRunning) simulateCircuit();
+    else wbRedraw();
 };
 
 // =============================================
@@ -619,9 +993,7 @@ function pathExists(start, end, nodes) {
         visited.add(curr);
         if (nodes[curr]) {
             for (const edge of nodes[curr]) {
-                if (!visited.has(edge.n2)) {
-                    if (dfs(edge.n2)) return true;
-                }
+                if (!visited.has(edge.n2) && dfs(edge.n2)) return true;
             }
         }
         return false;
@@ -629,7 +1001,9 @@ function pathExists(start, end, nodes) {
     return dfs(start);
 }
 
-function simulateCircuit() { // NOSONAR
+function simulateCircuit() {
+    wbShortCircuit = false;
+
     for (const el of wbElements) {
         if (el.type === 'wire') {
             el.flowing = false;
@@ -638,18 +1012,20 @@ function simulateCircuit() { // NOSONAR
         if (el.type === 'component') {
             el.active = false;
             el.current = 0;
+            el.voltageDrop = 0;
+            el.measuredVoltage = 0;
         }
     }
 
     const nodes = {};
 
-    function addEdge(n1, n2, type, ref, directed = false) {
+    function addEdge(n1, n2, type, ref, directed = false, edgeResistance = null) {
         if (!nodes[n1]) nodes[n1] = [];
         if (!nodes[n2]) nodes[n2] = [];
-        const edge = { n1, n2, type, ref, directed };
+        const edge = { n1, n2, type, ref, directed, edgeResistance };
         nodes[n1].push(edge);
         if (!directed) {
-            nodes[n2].push({ n1: n2, n2: n1, type, ref, directed: false, originalEdge: edge });
+            nodes[n2].push({ n1: n2, n2: n1, type, ref, directed: false, edgeResistance, originalEdge: edge });
         }
     }
 
@@ -666,12 +1042,24 @@ function simulateCircuit() { // NOSONAR
                 if (t1 && t2) addEdge(`${t1.x},${t1.y}`, `${t2.x},${t2.y}`, 'wire', el, false);
             }
         } else if (el.type === 'component') {
-            if (el.compType === 'power_supply' || el.compType === 'battery') {
+            if (el.compType === 'power_supply') {
                 const posT = getRotatedTerminal(el, -25, 50);
                 const negT = getRotatedTerminal(el, 25, 50);
                 const batObj = { pos: `${posT.x},${posT.y}`, neg: `${negT.x},${negT.y}`, ref: el };
                 batteries.push(batObj);
                 mainBatteries.push(batObj);
+            } else if (el.compType === 'battery') {
+                const posT = getRotatedTerminal(el, -25, -50);
+                const negT = getRotatedTerminal(el, 25, -50);
+                const batObj = { pos: `${posT.x},${posT.y}`, neg: `${negT.x},${negT.y}`, ref: el };
+                batteries.push(batObj);
+                mainBatteries.push(batObj);
+            } else if (el.compType === 'switch') {
+                if (el.closed) {
+                    const t1 = getRotatedTerminal(el, -45, 0);
+                    const t2 = getRotatedTerminal(el, 45, 0);
+                    addEdge(`${t1.x},${t1.y}`, `${t2.x},${t2.y}`, 'resistor', el, false, 0.5);
+                }
             } else if (el.compType === 'led' && !el.burned) {
                 const posT = getRotatedTerminal(el, -25, 25);
                 const negT = getRotatedTerminal(el, 25, 25);
@@ -679,7 +1067,7 @@ function simulateCircuit() { // NOSONAR
             } else if (el.compType === 'resistor') {
                 const t1 = getRotatedTerminal(el, -50, 0);
                 const t2 = getRotatedTerminal(el, 50, 0);
-                addEdge(`${t1.x},${t1.y}`, `${t2.x},${t2.y}`, 'resistor', el, false);
+                addEdge(`${t1.x},${t1.y}`, `${t2.x},${t2.y}`, 'resistor', el, false, el.resistance || 220);
             } else if (el.compType === 'motor') {
                 const t1 = getRotatedTerminal(el, -25, 50);
                 const t2 = getRotatedTerminal(el, 25, 50);
@@ -688,16 +1076,17 @@ function simulateCircuit() { // NOSONAR
                 const t1 = getRotatedTerminal(el, -25, 50);
                 const t2 = getRotatedTerminal(el, 25, 50);
                 const l = el.lightLevel ?? 50;
-                const r = 10000 - (l * 99);
-                addEdge(`${t1.x},${t1.y}`, `${t2.x},${t2.y}`, 'resistor', { ...el, resistance: r }, false);
+                const r = Math.max(50, 10000 - (l * 99));
+                addEdge(`${t1.x},${t1.y}`, `${t2.x},${t2.y}`, 'resistor', el, false, r);
             } else if (el.compType === 'potentiometer') {
                 const p1 = getRotatedTerminal(el, -25, 50);
                 const pW = getRotatedTerminal(el, 0, 50);
                 const p2 = getRotatedTerminal(el, 25, 50);
                 const k = el.knobValue ?? 50;
                 const r = k / 100;
-                addEdge(`${p1.x},${p1.y}`, `${pW.x},${pW.y}`, 'resistor', { ...el, resistance: Math.max(1, 10000 * (1 - r)) }, false);
-                addEdge(`${pW.x},${pW.y}`, `${p2.x},${p2.y}`, 'resistor', { ...el, resistance: Math.max(1, 10000 * r) }, false);
+                // Potentiometer: at 100% knob -> low resistance from Pin 1 to Wiper (full speed)
+                addEdge(`${p1.x},${p1.y}`, `${pW.x},${pW.y}`, 'resistor', el, false, Math.max(5, 1000 * (1 - r)));
+                addEdge(`${pW.x},${pW.y}`, `${p2.x},${p2.y}`, 'resistor', el, false, Math.max(5, 1000 * r));
             } else if (el.compType === 'ir_sensor') {
                 const vccT = getRotatedTerminal(el, -25, 50);
                 const gndT = getRotatedTerminal(el, 0, 50);
@@ -733,12 +1122,12 @@ function simulateCircuit() { // NOSONAR
         }
     }
 
-    // Phase 2: Treat powered OUT pins as secondary positive nodes
+    // Phase 2: Treat powered & triggered OUT pins as secondary positive rails
     for (const el of wbElements) {
         if (el.type === 'component' && el.compType === 'ir_sensor' && el.powered && el.detected) {
             const outT = getRotatedTerminal(el, 25, 50);
             for (const bat of mainBatteries) {
-                batteries.push({ pos: `${outT.x},${outT.y}`, neg: bat.neg, ref: el });
+                batteries.push({ pos: `${outT.x},${outT.y}`, neg: bat.neg, ref: bat.ref });
             }
         }
     }
@@ -746,12 +1135,12 @@ function simulateCircuit() { // NOSONAR
     let loopHasActiveMotor = false;
     let loopHasActiveBuzzer = false;
 
-    // Phase 3: Solve series paths
+    // Phase 3: Solve loops
     for (const bat of batteries) {
         const visited = new Set();
         const path = [];
 
-        function dfs(currNode) { // NOSONAR
+        function dfs(currNode) {
             if (currNode === bat.neg) {
                 let totalR = 5;
                 let loopLED = null;
@@ -760,7 +1149,7 @@ function simulateCircuit() { // NOSONAR
 
                 for (const edge of path) {
                     pathComponents.push(edge);
-                    if (edge.type === 'resistor') totalR += edge.ref.resistance || 220;
+                    if (edge.type === 'resistor') totalR += edge.edgeResistance ?? (edge.ref.resistance || 220);
                     else if (edge.type === 'motor') totalR += 15;
                     else if (edge.type === 'buzzer') totalR += 50;
                     else if (edge.type === 'bulb') { totalR += 15; loopBulb = edge.ref; }
@@ -769,7 +1158,13 @@ function simulateCircuit() { // NOSONAR
 
                 const vSupply = bat.ref.voltage ?? 9;
                 const iLimit = bat.ref.currentLimit ?? 2;
-                const vNet = Math.max(0, vSupply - (loopLED ? 2 : 0));
+                const ledDrop = loopLED ? (LED_PALETTE[loopLED.ledColor || 'red']?.vf || 2.0) : 0;
+                const vNet = Math.max(0, vSupply - ledDrop);
+
+                if (vSupply > 0 && totalR <= 6 && !loopLED && !loopBulb) {
+                    wbShortCircuit = true;
+                    soundError();
+                }
 
                 let theoreticalCurrent = 0;
                 if (vNet > 0 && totalR > 0) theoreticalCurrent = vNet / totalR;
@@ -778,14 +1173,14 @@ function simulateCircuit() { // NOSONAR
                 if (theoreticalCurrent > iLimit) {
                     current = iLimit;
                     bat.ref.ccMode = true;
-                    bat.ref.actualVoltage = (current * totalR) + (loopLED ? 2 : 0);
+                    bat.ref.actualVoltage = (current * totalR) + ledDrop;
                 } else {
                     bat.ref.ccMode = false;
                     bat.ref.actualVoltage = vSupply;
                 }
 
                 if (loopLED) {
-                    if (theoreticalCurrent > 0.035) {
+                    if (theoreticalCurrent > 0.04) {
                         loopLED.burned = true;
                         loopLED.active = false;
                         if (loopLED._justBurned !== true) {
@@ -795,7 +1190,7 @@ function simulateCircuit() { // NOSONAR
                         current = 0;
                     } else {
                         loopLED.burned = false;
-                        loopLED.active = (current > 0);
+                        loopLED.active = (current > 0.001);
                         loopLED._justBurned = false;
                     }
                 }
@@ -814,21 +1209,25 @@ function simulateCircuit() { // NOSONAR
                         current = 0;
                     } else {
                         loopBulb.burned = false;
-                        loopBulb.active = (current > 0);
+                        loopBulb.active = (current > 0.001);
                         loopBulb._justBurned = false;
                     }
                 }
 
                 bat.ref.active = (current > 0);
-                bat.ref.current = current;
+                bat.ref.current = Math.max(bat.ref.current || 0, current);
 
                 for (const edge of pathComponents) {
-                    edge.ref.active = (current > 0);
-                    edge.ref.current = current;
+                    if (current > 0) {
+                        edge.ref.active = true;
+                        edge.ref.current = current;
+                    }
                     if (edge.type === 'wire') {
                         const realEdge = edge.originalEdge || edge;
-                        realEdge.ref.flowing = (current > 0);
-                        realEdge.ref.flowDir = (realEdge.n1 === edge.n1) ? 1 : -1;
+                        if (current > 0) {
+                            realEdge.ref.flowing = true;
+                            realEdge.ref.flowDir = (realEdge.n1 === edge.n1) ? 1 : -1;
+                        }
                     } else if (edge.type === 'motor' && current > 0) {
                         edge.ref.voltageDrop = current * 15;
                         loopHasActiveMotor = true;
@@ -861,44 +1260,97 @@ function simulateCircuit() { // NOSONAR
 
     if (loopHasActiveBuzzer && wbIsRunning) startBuzzerHum();
     else stopBuzzerHum();
+
+    updateStatusBar();
+    globalThis.wbUpdatePropertiesPanel?.();
 }
 
-globalThis.wbToggleRun = () => { // NOSONAR
+globalThis.wbToggleRun = () => {
     wbIsRunning = !wbIsRunning;
     const btn = document.getElementById('wbRunBtn');
+    const container = document.getElementById('wbCanvasContainer');
     if (wbIsRunning) {
         if (btn) {
             btn.innerHTML = '🛑 Stop Simulation';
-            btn.style.background = 'var(--red)';
-            btn.style.color = 'white';
+            btn.classList.add('active');
         }
+        if (container) container.classList.add('running');
         soundSuccess();
         simulateCircuit();
         wbAnimationLoop();
     } else {
         if (btn) {
             btn.innerHTML = '▶️ Run Circuit';
-            btn.style.background = 'var(--green)';
-            btn.style.color = 'black';
+            btn.classList.remove('active');
         }
+        if (container) container.classList.remove('running');
+        wbShortCircuit = false;
         soundStop();
         stopMotorHum();
         stopBuzzerHum();
         if (wbAnimationFrame) cancelAnimationFrame(wbAnimationFrame);
         for (const el of wbElements) {
             if (el.type === 'wire') el.flowing = false;
-            if (el.type === 'component') el.active = false;
+            if (el.type === 'component') {
+                el.active = false;
+                el.current = 0;
+            }
         }
+        updateStatusBar();
         wbRedraw();
     }
     globalThis.wbUpdatePropertiesPanel?.();
 };
 
-function wbAnimationLoop() { // NOSONAR
+function updateStatusBar() {
+    const hintEl = document.getElementById('wbStatusHint');
+    const telEl = document.getElementById('wbStatusTelemetry');
+    if (hintEl) {
+        if (wbCurrentWire) {
+            hintEl.textContent = '🔌 Wire in progress: Click canvas to bend wire, or click a glowing pin to finish · Esc cancels';
+        } else if (wbMode === 'wire') {
+            hintEl.textContent = '🔌 Wire Mode: Click any component pin to start wiring';
+        } else if (wbMode === 'component') {
+            hintEl.textContent = `📦 Place Mode: Click anywhere on the grid to place ${wbCurrentComp.replace('_', ' ')} · Esc cancels`;
+        } else if (wbMode === 'pen') {
+            hintEl.textContent = '✏️ Pen Mode: Draw annotations directly on the board';
+        } else if (wbMode === 'erase') {
+            hintEl.textContent = '🧹 Eraser Mode: Click any wire, drawing, or added component to remove it';
+        } else if (wbIsRunning) {
+            hintEl.textContent = '⚡ Simulating: Click switches to toggle · Drag OBJ near IR sensors · Inspect parts for live mA';
+        } else {
+            hintEl.textContent = '🖱️ Pointer: Click part to inspect/rotate (R) · Drag to move · Delete removes · Space runs';
+        }
+    }
+
+    if (telEl) {
+        const hasBurned = wbElements.some(e => e.burned);
+        if (wbIsRunning) {
+            if (wbShortCircuit) {
+                telEl.className = 'wb-status-badge warn';
+                telEl.textContent = '⚠️ SHORT CIRCUIT!';
+            } else if (hasBurned) {
+                telEl.className = 'wb-status-badge warn';
+                telEl.textContent = '💥 Part Burned! (Use Resistor)';
+            } else {
+                const maxMa = Math.max(0, ...wbElements.filter(e => e.active).map(e => (e.current || 0) * 1000));
+                telEl.className = 'wb-status-badge running';
+                telEl.textContent = maxMa > 0 ? `✅ Active · ${maxMa.toFixed(1)} mA` : '⚡ Simulating (Open Loop)';
+            }
+        } else {
+            const compCount = wbElements.filter(e => e.type === 'component').length;
+            const wireCount = wbElements.filter(e => e.type === 'wire').length;
+            telEl.className = 'wb-status-badge ready';
+            telEl.textContent = `📦 ${compCount} Parts · 🔌 ${wireCount} Wires`;
+        }
+    }
+}
+
+function wbAnimationLoop() {
     if (!wbIsRunning) return;
     wbRedraw();
     const time = Date.now() / 1000;
-    const speed = 0.8;
+    const speed = 0.85;
 
     for (const el of wbElements) {
         if (el.type === 'wire' && el.flowing && el.points.length > 1) {
@@ -920,14 +1372,14 @@ function wbAnimationLoop() { // NOSONAR
                 let currentDist = 0;
                 for (let j = 0; j < el.points.length - 1; j++) {
                     if (currentDist + segments[j] >= targetDist || j === el.points.length - 2) {
-                        const segT = (targetDist - currentDist) / segments[j];
+                        const segT = segments[j] > 0 ? (targetDist - currentDist) / segments[j] : 0;
                         const p1 = el.points[j];
                         const p2 = el.points[j + 1];
                         wbCtx.beginPath();
-                        wbCtx.arc(p1.x + (p2.x - p1.x) * segT, p1.y + (p2.y - p1.y) * segT, 4, 0, Math.PI * 2);
-                        wbCtx.fillStyle = '#00CC66';
-                        wbCtx.shadowColor = '#00CC66';
-                        wbCtx.shadowBlur = 4;
+                        wbCtx.arc(p1.x + (p2.x - p1.x) * segT, p1.y + (p2.y - p1.y) * segT, 4.5, 0, Math.PI * 2);
+                        wbCtx.fillStyle = '#00FF88';
+                        wbCtx.shadowColor = '#00FF88';
+                        wbCtx.shadowBlur = 6;
                         wbCtx.fill();
                         wbCtx.shadowBlur = 0;
                         break;
@@ -943,22 +1395,22 @@ function wbAnimationLoop() { // NOSONAR
 function drawPCBGrid() {
     if (!wbCtx || !wbCanvas) return;
     const gridSize = 25;
-    wbCtx.fillStyle = 'rgba(160, 175, 195, 0.4)';
+    wbCtx.fillStyle = isLightBoard() ? 'rgba(100, 116, 139, 0.35)' : 'rgba(56, 189, 248, 0.18)';
     for (let x = gridSize; x < wbCanvas.width; x += gridSize) {
         for (let y = gridSize; y < wbCanvas.height; y += gridSize) {
             wbCtx.beginPath();
-            wbCtx.arc(x, y, 2.5, 0, Math.PI * 2);
+            wbCtx.arc(x, y, 2, 0, Math.PI * 2);
             wbCtx.fill();
         }
     }
 }
 
-function wbRedraw() { // NOSONAR
+function wbRedraw() {
     if (!wbCtx || !wbCanvas) return;
     wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
     drawPCBGrid();
 
-    // Snap wire endpoints to components
+    // Snap wire endpoints to attached terminals
     for (const el of wbElements) {
         if (el.type === 'wire') {
             if (el.startTerm) {
@@ -985,26 +1437,49 @@ function wbRedraw() { // NOSONAR
     if (wbCurrentPath) drawElement(wbCurrentPath);
     if (wbCurrentWire) drawElement(wbCurrentWire);
 
-    // Ghosts
+    // Component placement ghost
     if (wbMode === 'component' && wbCurrentComp && wbHoverPos && !wbIsDrawing) {
-        wbCtx.globalAlpha = 0.5;
-        drawComponent({ compType: wbCurrentComp, rotation: 0 }, wbHoverPos.x, wbHoverPos.y);
+        wbCtx.globalAlpha = 0.55;
+        drawComponent({ compType: wbCurrentComp, rotation: 0, resistance: 220, ledColor: 'red' }, wbHoverPos.x, wbHoverPos.y);
         wbCtx.globalAlpha = 1;
     }
-    if (wbMode === 'wire' && wbHoverPos && !wbCurrentWire) {
-        const term = findNearestTerminal(wbHoverPos, 25);
-        if (term) {
-            wbCtx.beginPath();
-            wbCtx.arc(term.x, term.y, 8, 0, Math.PI * 2);
-            wbCtx.fillStyle = wbCurrentColor;
-            wbCtx.globalAlpha = 0.6;
-            wbCtx.fill();
-            wbCtx.globalAlpha = 1;
-        }
+
+    // Hover pin ring & tooltip label
+    if (wbHoverTerminal && (wbMode === 'wire' || wbMode === 'move')) {
+        const term = wbHoverTerminal;
+        wbCtx.save();
+        wbCtx.beginPath();
+        wbCtx.arc(term.x, term.y, 9, 0, Math.PI * 2);
+        wbCtx.fillStyle = wbMode === 'wire' ? wbCurrentColor : '#00D4FF';
+        wbCtx.globalAlpha = 0.55;
+        wbCtx.fill();
+        wbCtx.globalAlpha = 1;
+        wbCtx.lineWidth = 2;
+        wbCtx.strokeStyle = '#ffffff';
+        wbCtx.stroke();
+
+        // Crisp floating pin tooltip
+        const label = term.label || term.name;
+        wbCtx.font = 'bold 11px sans-serif';
+        const textW = wbCtx.measureText(label).width + 14;
+        const bx = term.x - textW / 2;
+        const by = term.y - 28;
+        wbCtx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        wbCtx.beginPath();
+        wbCtx.roundRect(bx, by, textW, 20, 6);
+        wbCtx.fill();
+        wbCtx.strokeStyle = '#00D4FF';
+        wbCtx.lineWidth = 1;
+        wbCtx.stroke();
+        wbCtx.fillStyle = '#f8fafc';
+        wbCtx.textAlign = 'center';
+        wbCtx.textBaseline = 'middle';
+        wbCtx.fillText(label, term.x, by + 10);
+        wbCtx.restore();
     }
 }
 
-function drawElement(el) { // NOSONAR
+function drawElement(el) {
     if (el.type === 'freehand') {
         if (el.points.length < 2) return;
         wbCtx.beginPath();
@@ -1014,68 +1489,111 @@ function drawElement(el) { // NOSONAR
         for (let i = 1; i < el.points.length; i++) wbCtx.lineTo(el.points[i].x, el.points[i].y);
         wbCtx.stroke();
     } else if (el.type === 'wire') {
+        // Subtle outer border so dark/GND wires stay visible on dark PCB
         wbCtx.beginPath();
-        wbCtx.lineWidth = 6;
+        wbCtx.lineWidth = 8;
+        wbCtx.strokeStyle = isLightBoard() ? 'rgba(255,255,255,0.7)' : 'rgba(148,163,184,0.45)';
+        wbCtx.moveTo(el.points[0].x, el.points[0].y);
+        for (let i = 1; i < el.points.length; i++) wbCtx.lineTo(el.points[i].x, el.points[i].y);
+        wbCtx.stroke();
+
+        wbCtx.beginPath();
+        wbCtx.lineWidth = 5;
         wbCtx.strokeStyle = el.color;
         wbCtx.moveTo(el.points[0].x, el.points[0].y);
         for (let i = 1; i < el.points.length; i++) wbCtx.lineTo(el.points[i].x, el.points[i].y);
         wbCtx.stroke();
 
-        if (wbMode === 'move' || wbSelectedElement === el) {
-            wbCtx.fillStyle = el.color;
-            for (let i = 0; i < el.points.length; i++) {
-                wbCtx.beginPath();
-                wbCtx.arc(el.points[i].x, el.points[i].y, (i === 0 || i === el.points.length - 1) ? 6 : 5, 0, Math.PI * 2);
-                wbCtx.fill();
-                if (i > 0 && i < el.points.length - 1) {
-                    wbCtx.strokeStyle = '#000';
-                    wbCtx.lineWidth = 2;
-                    wbCtx.stroke();
-                }
-            }
-        } else {
-            wbCtx.fillStyle = el.color;
-            wbCtx.beginPath(); wbCtx.arc(el.points[0].x, el.points[0].y, 6, 0, Math.PI * 2); wbCtx.fill();
-            wbCtx.beginPath(); wbCtx.arc(el.points[el.points.length - 1].x, el.points[el.points.length - 1].y, 6, 0, Math.PI * 2); wbCtx.fill();
+        wbCtx.fillStyle = el.color;
+        for (let i = 0; i < el.points.length; i++) {
+            const isEnd = i === 0 || i === el.points.length - 1;
+            if (!isEnd && wbMode !== 'move' && wbSelectedElement !== el) continue;
+            wbCtx.beginPath();
+            wbCtx.arc(el.points[i].x, el.points[i].y, isEnd ? 5.5 : 5, 0, Math.PI * 2);
+            wbCtx.fill();
+            wbCtx.strokeStyle = '#ffffff';
+            wbCtx.lineWidth = 1.5;
+            wbCtx.stroke();
         }
     } else if (el.type === 'component') {
         drawComponent(el, el.x, el.y);
     }
 }
 
-function drawComponent(el, x, y) { // NOSONAR
+function formatOhms(ohms) {
+    if (ohms >= 1000) return `${(ohms / 1000).toFixed(ohms % 1000 === 0 ? 0 : 1)}kΩ`;
+    return `${ohms}Ω`;
+}
+
+function drawComponent(el, x, y) {
     wbCtx.save();
     wbCtx.translate(x, y);
     if (el.rotation) wbCtx.rotate(el.rotation * Math.PI / 180);
     const type = el.compType;
+    const labelColor = isLightBoard() ? '#1e293b' : '#e2e8f0';
 
     if (type === 'power_supply' && componentImages.power_supply?.complete) {
         wbCtx.drawImage(componentImages.power_supply, -70, -50, 140, 100);
-        wbCtx.fillStyle = '#00ff00';
-        wbCtx.font = 'bold 24px monospace';
+        wbCtx.fillStyle = wbIsRunning && el.ccMode ? '#f97316' : '#00ff88';
+        wbCtx.font = 'bold 20px monospace';
         wbCtx.textAlign = 'center';
-        wbCtx.fillText(`${(el.voltage ?? 9).toFixed(1)}V`, 0, -5);
+        const showV = (wbIsRunning && el.ccMode && el.actualVoltage !== undefined) ? el.actualVoltage : (el.voltage ?? 9);
+        wbCtx.fillText(`${showV.toFixed(1)}V`, 0, -8);
+    } else if (type === 'battery' && componentImages.battery?.complete) {
+        wbCtx.drawImage(componentImages.battery, -60, -60, 120, 120);
+    } else if (type === 'switch') {
+        const img = el.closed ? componentImages.switch_on : componentImages.switch_off;
+        if (img?.complete) wbCtx.drawImage(img, -50, -35, 100, 70);
+        wbCtx.fillStyle = el.closed ? '#00ff88' : '#f87171';
+        wbCtx.font = 'bold 11px sans-serif';
+        wbCtx.textAlign = 'center';
+        wbCtx.fillText(el.closed ? 'ON' : 'OFF', 0, -24);
     } else if (type === 'led') {
-        if (el.burned) {
-            wbCtx.drawImage(componentImages.led, -60, -60, 120, 120);
-            wbCtx.beginPath(); wbCtx.arc(0, -12, 44, 0, Math.PI * 2);
-            wbCtx.fillStyle = 'rgba(50, 48, 48, 0.88)'; wbCtx.fill();
-            wbCtx.strokeStyle = 'rgba(255, 255, 255, 0.7)'; wbCtx.lineWidth = 2.5;
-            wbCtx.beginPath(); wbCtx.moveTo(-18, -32); wbCtx.lineTo(2, -15); wbCtx.lineTo(-10, 8);
-            wbCtx.moveTo(2, -15); wbCtx.lineTo(22, -2); wbCtx.stroke();
-            wbCtx.fillStyle = '#ff3b30'; wbCtx.font = 'bold 13px Courier New';
-            wbCtx.fillText("BURNT!", -24, -18);
-        } else if (el.active && wbIsRunning) {
-            const currentMa = (el.current || 0) * 1000;
-            const pulseGlow = 15 + Math.sin(Date.now() / 80) * 3;
-            wbCtx.save(); wbCtx.shadowColor = '#FF4757'; wbCtx.shadowBlur = pulseGlow + (currentMa * 0.45);
-            wbCtx.drawImage(componentImages.led_active, -60, -60, 120, 120); wbCtx.restore();
-        } else if (componentImages.led?.complete) {
+        const pal = LED_PALETTE[el.ledColor || 'red'] || LED_PALETTE.red;
+        if (componentImages.led?.complete) {
             wbCtx.drawImage(componentImages.led, -60, -60, 120, 120);
         }
+        // Tint dome dynamically to selected LED color
+        wbCtx.save();
+        wbCtx.beginPath();
+        wbCtx.moveTo(-38, -12);
+        wbCtx.bezierCurveTo(-38, -68, 38, -68, 38, -12);
+        wbCtx.closePath();
+        if (el.burned) {
+            wbCtx.fillStyle = 'rgba(30, 30, 30, 0.9)';
+            wbCtx.fill();
+            wbCtx.strokeStyle = 'rgba(255,255,255,0.75)';
+            wbCtx.lineWidth = 2;
+            wbCtx.beginPath(); wbCtx.moveTo(-16, -32); wbCtx.lineTo(2, -16); wbCtx.lineTo(-8, 4);
+            wbCtx.moveTo(2, -16); wbCtx.lineTo(20, -4); wbCtx.stroke();
+            wbCtx.fillStyle = '#ff3b30'; wbCtx.font = 'bold 12px monospace';
+            wbCtx.textAlign = 'center';
+            wbCtx.fillText('BURNT!', 0, -20);
+        } else if (el.active && wbIsRunning) {
+            const currentMa = (el.current || 0) * 1000;
+            const pulse = 14 + Math.sin(Date.now() / 80) * 3;
+            wbCtx.shadowColor = pal.glow;
+            wbCtx.shadowBlur = pulse + Math.min(25, currentMa * 0.5);
+            wbCtx.fillStyle = pal.glow;
+            wbCtx.fill();
+            wbCtx.beginPath();
+            wbCtx.arc(-10, -32, 10, 0, Math.PI * 2);
+            wbCtx.fillStyle = pal.core;
+            wbCtx.globalAlpha = 0.85;
+            wbCtx.fill();
+        } else {
+            wbCtx.fillStyle = pal.dome;
+            wbCtx.globalAlpha = 0.9;
+            wbCtx.fill();
+        }
+        wbCtx.restore();
     } else if (type === 'resistor') {
         const img = el.customImage || componentImages.resistor;
         if (img?.complete) wbCtx.drawImage(img, -60, -30, 120, 60);
+        wbCtx.fillStyle = labelColor;
+        wbCtx.font = 'bold 11px monospace';
+        wbCtx.textAlign = 'center';
+        wbCtx.fillText(formatOhms(el.resistance || 220), 0, -22);
     } else if (type === 'motor' && componentImages.motor?.complete) {
         wbCtx.drawImage(componentImages.motor, -60, -60, 120, 120);
         wbCtx.save();
@@ -1083,33 +1601,41 @@ function drawComponent(el, x, y) { // NOSONAR
         let rpm = 0;
         if (el.active && wbIsRunning) {
             const speed = el.voltageDrop || 0;
-            rpm = (Date.now() / Math.max(15, 250 - speed * 40)) % (Math.PI * 2);
+            rpm = (Date.now() / Math.max(14, 240 - speed * 38)) % (Math.PI * 2);
         }
         wbCtx.rotate(rpm);
         wbCtx.fillStyle = '#ff4757';
-        wbCtx.beginPath(); wbCtx.ellipse(0, 0, 45, 8, 0, 0, Math.PI * 2); wbCtx.fill();
-        wbCtx.beginPath(); wbCtx.ellipse(0, 0, 8, 45, 0, 0, Math.PI * 2); wbCtx.fill();
-        wbCtx.fillStyle = '#222';
+        wbCtx.beginPath(); wbCtx.ellipse(0, 0, 44, 8, 0, 0, Math.PI * 2); wbCtx.fill();
+        wbCtx.beginPath(); wbCtx.ellipse(0, 0, 8, 44, 0, 0, Math.PI * 2); wbCtx.fill();
+        wbCtx.fillStyle = '#1e293b';
         wbCtx.beginPath(); wbCtx.arc(0, 0, 6, 0, Math.PI * 2); wbCtx.fill();
         wbCtx.restore();
     } else if (type === 'ldr' && componentImages.ldr?.complete) {
         wbCtx.drawImage(componentImages.ldr, -50, -50, 100, 100);
+        wbCtx.fillStyle = labelColor;
+        wbCtx.font = 'bold 11px monospace';
+        wbCtx.textAlign = 'center';
+        wbCtx.fillText(`☀️ ${el.lightLevel ?? 50}%`, 0, -40);
     } else if (type === 'potentiometer' && componentImages.potentiometer?.complete) {
         wbCtx.drawImage(componentImages.potentiometer, -60, -60, 120, 120);
         wbCtx.save();
-        wbCtx.translate(0, -5);
+        wbCtx.translate(0, -7);
         const knob = el.knobValue ?? 50;
         wbCtx.rotate(((knob / 100) - 0.5) * Math.PI * 1.5);
-        wbCtx.fillStyle = '#222'; wbCtx.beginPath(); wbCtx.arc(0, 0, 25, 0, Math.PI * 2); wbCtx.fill();
-        wbCtx.strokeStyle = '#fff'; wbCtx.lineWidth = 4; wbCtx.lineCap = 'round';
-        wbCtx.beginPath(); wbCtx.moveTo(0, 0); wbCtx.lineTo(0, -18); wbCtx.stroke();
+        wbCtx.fillStyle = '#1e293b'; wbCtx.beginPath(); wbCtx.arc(0, 0, 24, 0, Math.PI * 2); wbCtx.fill();
+        wbCtx.strokeStyle = '#38bdf8'; wbCtx.lineWidth = 4; wbCtx.lineCap = 'round';
+        wbCtx.beginPath(); wbCtx.moveTo(0, 0); wbCtx.lineTo(0, -17); wbCtx.stroke();
         wbCtx.restore();
+        wbCtx.fillStyle = labelColor;
+        wbCtx.font = 'bold 11px monospace';
+        wbCtx.textAlign = 'center';
+        wbCtx.fillText(`${knob}%`, 0, -50);
     } else if (type === 'ir_sensor' && componentImages.ir_sensor?.complete) {
         wbCtx.drawImage(componentImages.ir_sensor, -50, -65, 100, 130);
         if (wbIsRunning) {
             const beamDist = el.triggerDistance || 100;
             const grad = wbCtx.createLinearGradient(0, -25, 0, -25 - beamDist);
-            grad.addColorStop(0, el.detected ? 'rgba(0, 255, 136, 0.3)' : 'rgba(255, 71, 87, 0.22)');
+            grad.addColorStop(0, el.detected ? 'rgba(0, 255, 136, 0.35)' : 'rgba(255, 71, 87, 0.24)');
             grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             wbCtx.fillStyle = grad; wbCtx.beginPath();
             wbCtx.moveTo(-15, -25); wbCtx.lineTo(-30, -25 - beamDist);
@@ -1125,9 +1651,8 @@ function drawComponent(el, x, y) { // NOSONAR
     } else if (type === 'buzzer' && componentImages.buzzer?.complete) {
         wbCtx.drawImage(componentImages.buzzer, -60, -60, 120, 120);
         if (el.active && wbIsRunning) {
-            // Acoustic sound wave ripples around the active buzzer
-            wbCtx.strokeStyle = 'rgba(155, 107, 255, 0.6)';
-            wbCtx.lineWidth = 2;
+            wbCtx.strokeStyle = 'rgba(155, 107, 255, 0.75)';
+            wbCtx.lineWidth = 2.5;
             const pulse = (Date.now() / 150) % 3;
             wbCtx.beginPath();
             wbCtx.arc(0, -10, 42 + pulse * 10, 0, Math.PI * 2);
@@ -1135,55 +1660,55 @@ function drawComponent(el, x, y) { // NOSONAR
         }
     } else if (type === 'bulb') {
         if (el.burned) {
-            if (componentImages.bulb?.complete) {
-                wbCtx.drawImage(componentImages.bulb, -60, -60, 120, 120);
-            }
-            // Draw dark burnt coating and broken filament indicator
-            wbCtx.strokeStyle = 'rgba(255, 255, 255, 0.6)'; wbCtx.lineWidth = 2.5;
+            if (componentImages.bulb?.complete) wbCtx.drawImage(componentImages.bulb, -60, -60, 120, 120);
+            wbCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)'; wbCtx.lineWidth = 2.5;
             wbCtx.beginPath(); wbCtx.moveTo(-12, -22); wbCtx.lineTo(12, -8);
             wbCtx.moveTo(-6, -2); wbCtx.lineTo(6, -28); wbCtx.stroke();
-            wbCtx.fillStyle = '#ff3b30'; wbCtx.font = 'bold 12px Courier New';
-            wbCtx.fillText("BURNT!", -22, -10);
+            wbCtx.fillStyle = '#ff3b30'; wbCtx.font = 'bold 12px monospace';
+            wbCtx.textAlign = 'center';
+            wbCtx.fillText('BURNT!', 0, -12);
         } else if (el.active && wbIsRunning) {
             const v = el.measuredVoltage || 0;
             const rating = el.ratedVoltage || 6;
             const ratio = Math.min(1.5, v / rating);
             wbCtx.save();
             wbCtx.shadowColor = '#FFD600';
-            wbCtx.shadowBlur = 10 + ratio * 25;
-            wbCtx.globalAlpha = 0.3 + ratio * 0.7;
-            wbCtx.drawImage(componentImages.bulb_active, -60, -60, 120, 120);
+            wbCtx.shadowBlur = 12 + ratio * 24;
+            wbCtx.globalAlpha = 0.35 + Math.min(0.65, ratio * 0.65);
+            if (componentImages.bulb_active?.complete) wbCtx.drawImage(componentImages.bulb_active, -60, -60, 120, 120);
             wbCtx.restore();
         } else if (componentImages.bulb?.complete) {
             wbCtx.drawImage(componentImages.bulb, -60, -60, 120, 120);
         }
     }
 
+    // Selection Highlight Box (real hex color, not var(--cyan)!)
     if (wbSelectedElement === el && wbMode === 'move') {
-        wbCtx.strokeStyle = 'var(--cyan)'; wbCtx.lineWidth = 2.5; wbCtx.setLineDash([5, 5]);
-        let bW, bH;
+        wbCtx.strokeStyle = '#00D4FF';
+        wbCtx.lineWidth = 2.5;
+        wbCtx.setLineDash([5, 5]);
+        let bW = 126, bH = 126;
         if (type === 'resistor') { bW = 126; bH = 74; }
+        else if (type === 'switch') { bW = 108; bH = 76; }
         else if (type === 'ir_sensor') { bW = 106; bH = 136; }
         else if (type === 'power_supply') { bW = 146; bH = 106; }
-        else if (type === 'ldr') { bW = 106; bH = 106; }
-        else if (type === 'buzzer') { bW = 106; bH = 106; }
-        else if (type === 'bulb') { bW = 106; bH = 106; }
-        else { bW = 126; bH = 126; }
+        else if (type === 'ldr' || type === 'buzzer' || type === 'bulb') { bW = 106; bH = 106; }
         wbCtx.strokeRect(-bW / 2, -bH / 2, bW, bH);
         wbCtx.setLineDash([]);
     }
     wbCtx.restore();
 
+    // IR Sensor draggable OBJ target handle
     if (wbIsRunning && type === 'ir_sensor') {
         const objPos = getAbsoluteObjPos(el);
-        wbCtx.strokeStyle = el.detected ? 'rgba(0, 180, 100, 0.45)' : 'rgba(0, 0, 0, 0.15)';
-        wbCtx.lineWidth = 2.5; wbCtx.setLineDash([3, 3]);
+        wbCtx.strokeStyle = el.detected ? 'rgba(0, 210, 110, 0.55)' : 'rgba(148, 163, 184, 0.35)';
+        wbCtx.lineWidth = 2; wbCtx.setLineDash([3, 3]);
         wbCtx.beginPath(); wbCtx.moveTo(x, y); wbCtx.lineTo(objPos.x, objPos.y); wbCtx.stroke();
         wbCtx.setLineDash([]);
         wbCtx.beginPath(); wbCtx.arc(objPos.x, objPos.y, 14, 0, Math.PI * 2);
         wbCtx.fillStyle = el.detected ? '#00FF88' : '#ff6b6b';
         wbCtx.strokeStyle = '#fff'; wbCtx.lineWidth = 2.5;
-        wbCtx.shadowColor = 'rgba(0,0,0,0.3)'; wbCtx.shadowBlur = 6; wbCtx.fill();
+        wbCtx.shadowColor = 'rgba(0,0,0,0.35)'; wbCtx.shadowBlur = 6; wbCtx.fill();
         wbCtx.shadowBlur = 0; wbCtx.stroke();
         wbCtx.fillStyle = el.detected ? '#000' : '#fff';
         wbCtx.font = 'bold 9px monospace'; wbCtx.textAlign = 'center';
@@ -1191,7 +1716,7 @@ function drawComponent(el, x, y) { // NOSONAR
     }
 }
 
-function getElementAt(pos) { // NOSONAR
+function getElementAt(pos) {
     const threshold = 22;
     for (let i = wbElements.length - 1; i >= 0; i--) {
         const el = wbElements[i];
@@ -1235,10 +1760,10 @@ function offsetElement(el, dx, dy) {
     }
 }
 
-function sqr(x) { return x * x }
-function dist2(v, w) { return sqr(v.x - w.x) + sqr(v.y - w.y) }
+function sqr(x) { return x * x; }
+function dist2(v, w) { return sqr(v.x - w.x) + sqr(v.y - w.y); }
 function distToSegmentSquared(p, v, w) {
-    let l2 = dist2(v, w);
+    const l2 = dist2(v, w);
     if (l2 === 0) return dist2(p, v);
     let t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
     t = Math.max(0, Math.min(1, t));
@@ -1246,44 +1771,63 @@ function distToSegmentSquared(p, v, w) {
 }
 function distToSegment(p, v, w) { return Math.sqrt(distToSegmentSquared(p, v, w)); }
 
-globalThis.wbUpdatePropertiesPanel = () => { // NOSONAR
+// =============================================
+//  PROPERTIES PANEL
+// =============================================
+globalThis.wbUpdatePropertiesPanel = () => {
     const panel = document.getElementById('wbPropertiesPanel');
     if (!panel) return;
-    document.getElementById('wbPropResistor').style.display = 'none';
-    document.getElementById('wbPropBulb').style.display = 'none';
-    document.getElementById('wbPropPowerSupply').style.display = 'none';
-    document.getElementById('wbPropIRSensor').style.display = 'none';
-    document.getElementById('wbPropLDR').style.display = 'none';
-    document.getElementById('wbPropPotentiometer').style.display = 'none';
-    const oldStats = document.getElementById('wbPropPhysicsStats');
-    if (oldStats) oldStats.remove();
+    const hideIds = ['wbPropResistor', 'wbPropLED', 'wbPropSwitch', 'wbPropBulb', 'wbPropPowerSupply', 'wbPropIRSensor', 'wbPropLDR', 'wbPropPotentiometer', 'wbPropRepairWrap'];
+    hideIds.forEach(id => {
+        const node = document.getElementById(id);
+        if (node) node.style.display = 'none';
+    });
+
+    const mount = document.getElementById('wbPropPhysicsMount');
+    if (mount) mount.innerHTML = '';
 
     if (wbSelectedElement?.type !== 'component') {
-        panel.style.display = 'none'; return;
+        panel.style.display = 'none';
+        return;
     }
 
     panel.style.display = 'block';
     const title = document.getElementById('wbPropTitle');
+    const delBtn = document.getElementById('wbDeleteBtn');
+    if (delBtn) delBtn.style.display = wbSelectedElement.compType === 'power_supply' ? 'none' : 'inline-flex';
 
     if (wbSelectedElement.compType === 'resistor') {
         title.innerText = 'Resistor';
         document.getElementById('wbPropResistor').style.display = 'flex';
         document.getElementById('wbResistorValue').value = wbSelectedElement.resistance || 220;
+    } else if (wbSelectedElement.compType === 'led') {
+        title.innerText = 'LED Diode';
+        document.getElementById('wbPropLED').style.display = 'flex';
+        document.getElementById('wbLEDColor').value = wbSelectedElement.ledColor || 'red';
+    } else if (wbSelectedElement.compType === 'switch') {
+        title.innerText = 'Toggle Switch';
+        document.getElementById('wbPropSwitch').style.display = 'flex';
+        const swBtn = document.getElementById('wbSwitchToggleBtn');
+        if (swBtn) {
+            swBtn.innerText = wbSelectedElement.closed ? '🟢 State: CLOSED (ON)' : '🔴 State: OPEN (OFF)';
+            swBtn.style.background = wbSelectedElement.closed ? 'var(--green)' : 'var(--surface2)';
+            swBtn.style.color = wbSelectedElement.closed ? '#09111E' : 'var(--text)';
+        }
     } else if (wbSelectedElement.compType === 'bulb') {
         title.innerText = 'Incandescent Bulb';
         document.getElementById('wbPropBulb').style.display = 'flex';
         const v = wbSelectedElement.ratedVoltage || 6;
         document.getElementById('wbBulbVoltage').value = v;
         document.getElementById('wbBulbVoltageValue').innerText = `${v.toFixed(1)} V`;
-    } else if (wbSelectedElement.compType === 'power_supply') {
-        title.innerText = 'Bench Power Supply';
+    } else if (wbSelectedElement.compType === 'power_supply' || wbSelectedElement.compType === 'battery') {
+        title.innerText = wbSelectedElement.compType === 'battery' ? '9V Battery' : 'Bench Power Supply';
         document.getElementById('wbPropPowerSupply').style.display = 'flex';
         const v = wbSelectedElement.voltage ?? 9;
         const a = wbSelectedElement.currentLimit ?? 2;
         document.getElementById('wbPSVoltage').value = v;
         document.getElementById('wbPSVoltageValue').innerText = `${v.toFixed(1)} V`;
         document.getElementById('wbPSAmp').value = a;
-        document.getElementById('wbPSAmpValue').innerText = `${a.toFixed(3)} A`;
+        document.getElementById('wbPSAmpValue').innerText = `${a.toFixed(2)} A`;
     } else if (wbSelectedElement.compType === 'ir_sensor') {
         title.innerText = 'IR Sensor Module';
         document.getElementById('wbPropIRSensor').style.display = 'flex';
@@ -1303,47 +1847,46 @@ globalThis.wbUpdatePropertiesPanel = () => { // NOSONAR
         document.getElementById('wbPotKnob').value = k;
         document.getElementById('wbPotKnobValue').innerText = `${k}%`;
     } else {
-        title.innerText = wbSelectedElement.compType.toUpperCase();
+        title.innerText = wbSelectedElement.compType.replace('_', ' ').toUpperCase();
     }
 
-    if (wbIsRunning) {
-        const statsBox = document.createElement('div');
-        statsBox.id = 'wbPropPhysicsStats';
-        statsBox.className = 'wb-prop-group';
-        statsBox.style.borderTop = '1px dashed var(--border)';
-        statsBox.style.paddingTop = '10px';
-        statsBox.style.marginTop = '10px';
+    if (wbSelectedElement.burned) {
+        document.getElementById('wbPropRepairWrap').style.display = 'flex';
+    }
 
+    if (wbIsRunning && mount) {
         const currentMa = ((wbSelectedElement.current || 0) * 1000).toFixed(1);
-        let statusText = `<label class="wb-prop-label">Loop Current:</label><span style="font-family:monospace; color:var(--green); font-size:1.1rem; font-weight:bold;">${currentMa} mA</span>`;
+        let statusText = `<label class="wb-prop-label">Loop Current:</label><span style="font-family:monospace; color:var(--green); font-size:1.05rem; font-weight:bold;">${currentMa} mA</span>`;
 
         if (wbSelectedElement.compType === 'led') {
-            if (wbSelectedElement.burned) statusText += `<br><span style="color:var(--red); font-weight:bold; font-size:0.95rem; text-shadow:0 0 5px rgba(255,0,0,0.2);">💥 STATUS: BURNED OUT</span>`;
-            else if (wbSelectedElement.active) statusText += `<br><span style="color:#FF4757; font-weight:bold; font-size:0.95rem;">💡 STATUS: GLOWING SAFE</span>`;
-            else statusText += `<br><span style="color:var(--text-muted); font-size:0.95rem;">💤 STATUS: NO LOOP POWER</span>`;
+            if (wbSelectedElement.burned) statusText += `<span style="color:var(--red); font-weight:bold; font-size:0.9rem;">💥 BURNED OUT (>40mA!)</span>`;
+            else if (wbSelectedElement.active) statusText += `<span style="color:var(--green); font-weight:bold; font-size:0.9rem;">💡 GLOWING SAFE</span>`;
+            else statusText += `<span style="color:var(--text-muted); font-size:0.9rem;">💤 NO LOOP POWER</span>`;
         } else if (wbSelectedElement.compType === 'bulb') {
             const vDrop = (wbSelectedElement.measuredVoltage || 0).toFixed(2);
-            if (wbSelectedElement.burned) statusText += `<br><span style="color:var(--red); font-weight:bold; font-size:0.95rem;">💥 STATUS: FILAMENT BLOWN</span>`;
-            else if (wbSelectedElement.active) statusText += `<br><span style="color:var(--yellow); font-weight:bold; font-size:0.95rem;">💡 STATUS: GLOWING (${vDrop} V)</span>`;
-            else statusText += `<br><span style="color:var(--text-muted); font-size:0.95rem;">💤 STATUS: NO POWER</span>`;
+            if (wbSelectedElement.burned) statusText += `<span style="color:var(--red); font-weight:bold; font-size:0.9rem;">💥 FILAMENT BLOWN</span>`;
+            else if (wbSelectedElement.active) statusText += `<span style="color:var(--yellow); font-weight:bold; font-size:0.9rem;">💡 GLOWING (${vDrop} V)</span>`;
+            else statusText += `<span style="color:var(--text-muted); font-size:0.9rem;">💤 NO POWER</span>`;
         } else if (wbSelectedElement.compType === 'buzzer') {
-            if (wbSelectedElement.active) statusText += `<br><span style="color:#9B6BFF; font-weight:bold; font-size:0.95rem;">🔊 STATUS: BUZZING ACTIVE</span>`;
-            else statusText += `<br><span style="color:var(--text-muted); font-size:0.95rem;">💤 STATUS: INACTIVE</span>`;
+            statusText += wbSelectedElement.active
+                ? `<span style="color:var(--purple); font-weight:bold; font-size:0.9rem;">🔊 BUZZING ACTIVE</span>`
+                : `<span style="color:var(--text-muted); font-size:0.9rem;">💤 INACTIVE</span>`;
         } else if (wbSelectedElement.compType === 'motor') {
-            if (wbSelectedElement.active) statusText += `<br><span style="color:var(--cyan); font-weight:bold; font-size:0.95rem;">⚙️ STATUS: SPINNING ACTIVE</span>`;
-            else statusText += `<br><span style="color:var(--text-muted); font-size:0.95rem;">💤 STATUS: INACTIVE</span>`;
+            statusText += wbSelectedElement.active
+                ? `<span style="color:var(--cyan); font-weight:bold; font-size:0.9rem;">⚙️ SPINNING ACTIVE</span>`
+                : `<span style="color:var(--text-muted); font-size:0.9rem;">💤 INACTIVE</span>`;
         } else if (wbSelectedElement.compType === 'ir_sensor') {
             const powStatus = wbSelectedElement.powered ? '<span style="color:var(--green); font-weight:bold;">YES</span>' : '<span style="color:var(--red); font-weight:bold;">NO</span>';
             const detStatus = wbSelectedElement.detected ? '<span style="color:var(--green); font-weight:bold;">DETECTED!</span>' : '<span style="color:var(--text-muted);">CLEAR</span>';
             const objDistVal = Math.round(Math.abs(wbSelectedElement.objDistance || -80));
-            statusText = `<label class="wb-prop-label">Powered (VCC/GND):</label> ${powStatus}<br><label class="wb-prop-label">Object Distance:</label> <span style="font-family:monospace; color:var(--cyan);">${objDistVal} px</span><br><label class="wb-prop-label">Detection Status:</label> ${detStatus}`;
-        } else if (wbSelectedElement.compType === 'power_supply') {
-            const outV = (wbSelectedElement.ccMode && wbSelectedElement.actualVoltage !== undefined) ? wbSelectedElement.actualVoltage : wbSelectedElement.voltage;
-            statusText = `<label class="wb-prop-label">Output Voltage:</label><span style="font-family:monospace; color:var(--green); font-size:1.1rem; font-weight:bold;">${outV.toFixed(2)} V</span><br>
-            <label class="wb-prop-label">Mode:</label><span style="color:${wbSelectedElement.ccMode ? 'var(--orange)' : 'var(--cyan)'}; font-weight:bold;">${wbSelectedElement.ccMode ? 'CC (Current Limiting)' : 'CV (Constant Voltage)'}</span>`;
+            statusText = `<span class="wb-prop-label">Powered: ${powStatus}</span><span class="wb-prop-label">Object Dist: <strong style="color:var(--cyan);">${objDistVal} px</strong></span><span class="wb-prop-label">Output: ${detStatus}</span>`;
+        } else if (wbSelectedElement.compType === 'power_supply' || wbSelectedElement.compType === 'battery') {
+            const outV = (wbSelectedElement.ccMode && wbSelectedElement.actualVoltage !== undefined) ? wbSelectedElement.actualVoltage : (wbSelectedElement.voltage ?? 9);
+            statusText = `<span class="wb-prop-label">Output: <strong style="color:var(--green); font-family:monospace;">${outV.toFixed(2)} V · ${currentMa} mA</strong></span>
+            <span class="wb-prop-label">Mode: <strong style="color:${wbSelectedElement.ccMode ? 'var(--orange)' : 'var(--cyan)'};">${wbSelectedElement.ccMode ? 'CC (Current Limit)' : 'CV (Constant V)'}</strong></span>`;
         }
-        statsBox.innerHTML = statusText;
-        panel.appendChild(statsBox);
+
+        mount.innerHTML = `<div class="wb-prop-group" style="border-top:1px dashed var(--border); padding-top:10px; margin-top:10px;">${statusText}</div>`;
     }
 };
 
@@ -1354,27 +1897,29 @@ globalThis.wbUpdateComponent = () => {
         if (Number.isNaN(val) || val < 1) val = 1;
         wbSelectedElement.resistance = val;
         globalThis.wbRegenerateResistorImage(wbSelectedElement);
+    } else if (wbSelectedElement.compType === 'led') {
+        wbSelectedElement.ledColor = document.getElementById('wbLEDColor').value || 'red';
     } else if (wbSelectedElement.compType === 'bulb') {
-        let v = Number.parseFloat(document.getElementById('wbBulbVoltage').value);
+        const v = Number.parseFloat(document.getElementById('wbBulbVoltage').value);
         wbSelectedElement.ratedVoltage = v;
         document.getElementById('wbBulbVoltageValue').innerText = `${v.toFixed(1)} V`;
-    } else if (wbSelectedElement.compType === 'power_supply') {
-        let v = Number.parseFloat(document.getElementById('wbPSVoltage').value);
-        let a = Number.parseFloat(document.getElementById('wbPSAmp').value);
+    } else if (wbSelectedElement.compType === 'power_supply' || wbSelectedElement.compType === 'battery') {
+        const v = Number.parseFloat(document.getElementById('wbPSVoltage').value);
+        const a = Number.parseFloat(document.getElementById('wbPSAmp').value);
         wbSelectedElement.voltage = v;
         wbSelectedElement.currentLimit = a;
         document.getElementById('wbPSVoltageValue').innerText = `${v.toFixed(1)} V`;
-        document.getElementById('wbPSAmpValue').innerText = `${a.toFixed(3)} A`;
+        document.getElementById('wbPSAmpValue').innerText = `${a.toFixed(2)} A`;
     } else if (wbSelectedElement.compType === 'ir_sensor') {
-        let val = Number.parseInt(document.getElementById('wbIRTriggerDist').value);
+        const val = Number.parseInt(document.getElementById('wbIRTriggerDist').value);
         wbSelectedElement.triggerDistance = val;
         document.getElementById('wbIRTriggerValue').innerText = `${val} px`;
     } else if (wbSelectedElement.compType === 'ldr') {
-        let val = Number.parseInt(document.getElementById('wbLDRLight').value);
+        const val = Number.parseInt(document.getElementById('wbLDRLight').value);
         wbSelectedElement.lightLevel = val;
         document.getElementById('wbLDRLightValue').innerText = `${val}%`;
     } else if (wbSelectedElement.compType === 'potentiometer') {
-        let val = Number.parseInt(document.getElementById('wbPotKnob').value);
+        const val = Number.parseInt(document.getElementById('wbPotKnob').value);
         wbSelectedElement.knobValue = val;
         document.getElementById('wbPotKnobValue').innerText = `${val}%`;
     }
@@ -1385,7 +1930,7 @@ globalThis.wbUpdateComponent = () => {
 
 function getResistorBands(ohms) {
     const colors = ['#000000', '#8B4513', '#FF0000', '#FFA500', '#FFFF00', '#008000', '#0000FF', '#EE82EE', '#808080', '#FFFFFF'];
-    let s = ohms.toString();
+    const s = ohms.toString();
     let d1, d2, mult;
     if (ohms < 10) { d1 = 0; d2 = ohms; mult = 0; }
     else { d1 = Number.parseInt(s[0]); d2 = Number.parseInt(s[1]); mult = s.length - 2; }
@@ -1394,620 +1939,43 @@ function getResistorBands(ohms) {
 }
 
 globalThis.wbRegenerateResistorImage = (el) => {
-    const bands = getResistorBands(el.resistance);
-    const svgStr = `<svg width="120" height="60" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="27" width="120" height="6" fill="#e0e0e0" stroke="#000" stroke-width="2"/><path d="M 22 17 L 98 17 C 104 17 104 43 98 43 L 22 43 C 16 43 16 17 22 17 Z" fill="#d3a77a" stroke="#a67c52" stroke-width="2.5"/><rect x="35" y="17" width="7" height="26" fill="${bands.c1}"/><rect x="52" y="17" width="7" height="26" fill="${bands.c2}"/><rect x="69" y="17" width="7" height="26" fill="${bands.c3}"/><rect x="86" y="17" width="5" height="26" fill="${bands.c4}"/></svg>`;
+    const bands = getResistorBands(el.resistance || 220);
+    const svgStr = `<svg width="120" height="60" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="27" width="120" height="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><path d="M 22 17 L 98 17 C 104 17 104 43 98 43 L 22 43 C 16 43 16 17 22 17 Z" fill="#e2b488" stroke="#92623a" stroke-width="2.5"/><rect x="35" y="17" width="7" height="26" fill="${bands.c1}"/><rect x="52" y="17" width="7" height="26" fill="${bands.c2}"/><rect x="69" y="17" width="7" height="26" fill="${bands.c3}"/><rect x="86" y="17" width="5" height="26" fill="${bands.c4}"/></svg>`;
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
     img.onload = () => { if (!wbIsRunning) wbRedraw(); };
     el.customImage = img;
 };
 
-// =============================================
-//  Component Dropdown Selector & Buzzer Hum Helpers
-// =============================================
 globalThis.wbToggleComponentList = () => {
     const list = document.getElementById('wbComponentList');
     const arrow = document.getElementById('wbCompArrow');
     if (!list) return;
-    if (list.style.display === 'none') {
+    const isOpen = list.style.display !== 'none';
+    wbCloseDropdowns();
+    if (!isOpen) {
         list.style.display = 'flex';
         if (arrow) arrow.innerText = '▲';
-    } else {
-        list.style.display = 'none';
-        if (arrow) arrow.innerText = '▼';
     }
 };
 
 globalThis.wbSelectComponent = (compName) => {
     wbSetMode('component', compName);
-    // update button text to show selected component
     const toggleBtn = document.getElementById('wbCompToggleBtn');
+    const labels = {
+        battery: '🔋 9V Battery',
+        switch: '🔘 Switch',
+        led: '💡 LED',
+        bulb: '🔆 Bulb',
+        resistor: '〰️ Resistor',
+        motor: '⚙️ DC Motor',
+        buzzer: '🔊 Buzzer',
+        ir_sensor: '📡 IR Sensor',
+        ldr: '☀️ LDR Light',
+        potentiometer: '🎛️ Potentiometer'
+    };
     if (toggleBtn) {
-        let compLabel = compName.toUpperCase();
-        if (compName === 'led') compLabel = '💡 LED';
-        else if (compName === 'bulb') compLabel = '💡 Bulb';
-        else if (compName === 'resistor') compLabel = '〰️ Resistor';
-        else if (compName === 'motor') compLabel = '⚙️ Motor';
-        else if (compName === 'buzzer') compLabel = '🔊 Buzzer';
-        else if (compName === 'ir_sensor') compLabel = '📡 IR Sensor';
-        else if (compName === 'ldr') compLabel = '☀️ LDR';
-        else if (compName === 'potentiometer') compLabel = '🎛️ Potentiometer';
-        toggleBtn.innerHTML = `🔌 Component: ${compLabel} <span id="wbCompArrow">▼</span>`;
+        toggleBtn.innerHTML = `🔌 Place: ${labels[compName] || compName} <span id="wbCompArrow">▼</span>`;
     }
-    // close the list
-    globalThis.wbToggleComponentList();
+    wbCloseDropdowns();
 };
-
-let buzzerOsc = null;
-let buzzerGain = null;
-
-function startBuzzerHum() {
-    if (buzzerOsc) return;
-    try {
-        const ctx = getAudioContext();
-        buzzerOsc = ctx.createOscillator();
-        buzzerGain = ctx.createGain();
-        buzzerOsc.type = 'sine';
-        buzzerOsc.frequency.setValueAtTime(1400, ctx.currentTime);
-
-        // Tremolo effect for realistic buzzer sound
-        const tremolo = ctx.createOscillator();
-        const tremoloGain = ctx.createGain();
-        tremolo.frequency.value = 25;
-        tremoloGain.gain.value = 8;
-        tremolo.connect(tremoloGain);
-        tremoloGain.connect(buzzerOsc.frequency);
-
-        buzzerGain.gain.setValueAtTime(0.02, ctx.currentTime); // keep it soft and comfortable
-        buzzerOsc.connect(buzzerGain);
-        buzzerGain.connect(ctx.destination);
-
-        tremolo.start();
-        buzzerOsc.start();
-    } catch (e) { console.warn('startBuzzerHum error:', e); }
-}
-
-function stopBuzzerHum() {
-    if (buzzerOsc) {
-        try {
-            const ctx = getAudioContext();
-            buzzerGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
-            const localOsc = buzzerOsc;
-            setTimeout(() => { localOsc.stop(); }, 80);
-        } catch (e) { console.warn('stopBuzzerHum error:', e); }
-        buzzerOsc = null;
-        buzzerGain = null;
-    }
-}
-
-// =============================================
-//  KIDS STATION & MULTI-PLAYER STATE (1-5 Kids)
-// =============================================
-let activeKidIndex = 0;
-let activeTabMode = 'circuit';
-let kidsProfiles = [
-    { name: "Kid 1", avatar: "🤖", drawingData: null, elements: null, paintHistory: [], paintHistoryIndex: -1 },
-    { name: "Kid 2", avatar: "🐧", drawingData: null, elements: null, paintHistory: [], paintHistoryIndex: -1 },
-    { name: "Kid 3", avatar: "🦖", drawingData: null, elements: null, paintHistory: [], paintHistoryIndex: -1 },
-    { name: "Kid 4", avatar: "🚀", drawingData: null, elements: null, paintHistory: [], paintHistoryIndex: -1 },
-    { name: "Kid 5", avatar: "🐱", drawingData: null, elements: null, paintHistory: [], paintHistoryIndex: -1 }
-];
-
-function loadKidsProfiles() {
-    const saved = localStorage.getItem("VIDYA_kids_profiles");
-    if (saved) {
-        try {
-            kidsProfiles = JSON.parse(saved);
-        } catch (e) { console.warn('loadKidsProfiles parse error:', e); }
-    }
-}
-
-function saveKidsProfiles() {
-    localStorage.setItem("VIDYA_kids_profiles", JSON.stringify(kidsProfiles));
-}
-
-function renderKidsProfiles() {
-    const container = document.getElementById("kidsProfilesList");
-    if (!container) return;
-    container.innerHTML = "";
-
-    kidsProfiles.forEach((kid, index) => {
-        const btn = document.createElement("button");
-        btn.className = "kid-profile-btn" + (index === activeKidIndex ? " active" : "");
-        btn.onclick = () => selectKidPlayer(index);
-        btn.innerHTML = `<span>${kid.avatar}</span> <span>${kid.name}</span>`;
-        container.appendChild(btn);
-    });
-
-    const currentKid = kidsProfiles[activeKidIndex];
-    const nameInput = document.getElementById("kidNameInput");
-    if (nameInput) nameInput.value = currentKid.name;
-    const avatarSelect = document.getElementById("kidAvatarSelect");
-    if (avatarSelect) avatarSelect.value = currentKid.avatar;
-}
-
-globalThis.wbUpdateCurrentPlayerName = () => {
-    const nameInput = document.getElementById("kidNameInput");
-    if (nameInput) {
-        kidsProfiles[activeKidIndex].name = nameInput.value || `Kid ${activeKidIndex + 1}`;
-        saveKidsProfiles();
-        renderKidsProfiles();
-    }
-};
-
-globalThis.wbUpdateCurrentPlayerAvatar = () => {
-    const avatarSelect = document.getElementById("kidAvatarSelect");
-    if (avatarSelect) {
-        kidsProfiles[activeKidIndex].avatar = avatarSelect.value;
-        saveKidsProfiles();
-        renderKidsProfiles();
-    }
-};
-
-function selectKidPlayer(index) {
-    if (index === activeKidIndex) return;
-
-    // Save current kid state
-    saveActivePlayerCanvasState();
-
-    activeKidIndex = index;
-    playChimeSound(); // fun audio chime!
-
-    // Load new kid state
-    loadActivePlayerCanvasState();
-    renderKidsProfiles();
-
-    if (activeTabMode === 'paint') {
-        tuxRedraw();
-    } else {
-        wbRedraw();
-        if (wbIsRunning) simulateCircuit();
-    }
-}
-
-function saveActivePlayerCanvasState() {
-    // 1. Save PCB elements
-    kidsProfiles[activeKidIndex].elements = wbElements.map(el => {
-        const copy = { ...el };
-        if (el.points) copy.points = el.points.map(pt => ({ ...pt }));
-        return copy;
-    });
-
-    // 2. Save Tux Paint image
-    const paintCanvas = document.getElementById("tuxPaintCanvas");
-    if (paintCanvas) {
-        kidsProfiles[activeKidIndex].drawingData = paintCanvas.toDataURL();
-    }
-    kidsProfiles[activeKidIndex].paintHistory = tuxHistory;
-    kidsProfiles[activeKidIndex].paintHistoryIndex = tuxHistoryIndex;
-
-    saveKidsProfiles();
-}
-
-function loadActivePlayerCanvasState() {
-    const kid = kidsProfiles[activeKidIndex];
-
-    // 1. Restore PCB Elements
-    if (kid.elements && kid.elements.length > 0) {
-        restoreFromHistoryState(kid.elements);
-    } else {
-        // Reset to default power supply
-        wbElements = [{
-            id: 'power_supply_1',
-            type: 'component',
-            compType: 'power_supply',
-            x: 100, y: 150,
-            voltage: 9,
-            currentLimit: 2,
-            rotation: 0
-        }];
-    }
-    wbHistory = [wbElements.map(el => {
-        const copy = { ...el };
-        if (el.points) copy.points = el.points.map(pt => ({ ...pt }));
-        return copy;
-    })];
-    wbHistoryIndex = 0;
-
-    // 2. Restore Tux Paint drawing
-    const paintCanvas = document.getElementById("tuxPaintCanvas");
-    if (paintCanvas) {
-        const ctx = paintCanvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
-        if (kid.drawingData) {
-            const img = new Image();
-            img.src = kid.drawingData;
-            img.onload = () => {
-                ctx.drawImage(img, 0, 0);
-            };
-        }
-    }
-    tuxHistory = kid.paintHistory || [];
-    tuxHistoryIndex = kid.paintHistoryIndex ?? -1;
-}
-
-// =============================================
-//  TAB MODE SWITCHER ROUTING
-// =============================================
-globalThis.wbSwitchModeTab = (mode) => {
-    activeTabMode = mode;
-
-    const btnCircuit = document.getElementById('wbTabCircuit');
-    const btnPaint = document.getElementById('wbTabPaint');
-    const viewCircuit = document.getElementById('wbCircuitView');
-    const viewPaint = document.getElementById('wbPaintView');
-    const circuitControls = document.querySelectorAll('.wb-circuit-only');
-
-    if (mode === 'circuit') {
-        btnCircuit.classList.add('active');
-        btnCircuit.style.background = 'rgba(0, 212, 255, 0.08)';
-        btnCircuit.style.borderColor = 'var(--cyan)';
-        btnCircuit.style.color = 'var(--cyan)';
-
-        btnPaint.classList.remove('active');
-        btnPaint.style.background = 'var(--surface2)';
-        btnPaint.style.borderColor = 'var(--border)';
-        btnPaint.style.color = 'var(--text-muted)';
-
-        viewCircuit.style.display = 'block';
-        viewPaint.style.display = 'none';
-        circuitControls.forEach(el => el.style.display = 'flex');
-
-        playTone(300, 'triangle', 0.12, 0.1);
-        setTimeout(() => playTone(500, 'sine', 0.15, 0.08), 80);
-
-        setTimeout(() => {
-            if (wbCanvas) {
-                const rect = wbCanvas.parentElement.getBoundingClientRect();
-                wbCanvas.width = rect.width;
-                wbCanvas.height = rect.height;
-                wbRedraw();
-            }
-        }, 50);
-    } else {
-        btnPaint.classList.add('active');
-        btnPaint.style.background = 'rgba(155, 107, 255, 0.08)';
-        btnPaint.style.borderColor = 'var(--purple)';
-        btnPaint.style.color = 'var(--purple)';
-
-        btnCircuit.classList.remove('active');
-        btnCircuit.style.background = 'var(--surface2)';
-        btnCircuit.style.borderColor = 'var(--border)';
-        btnCircuit.style.color = 'var(--text-muted)';
-
-        viewCircuit.style.display = 'none';
-        viewPaint.style.display = 'block';
-        circuitControls.forEach(el => el.style.display = 'none');
-
-        playTone(500, 'sine', 0.12, 0.08);
-        setTimeout(() => playTone(300, 'triangle', 0.15, 0.1), 80);
-
-        initTuxPaintCanvas();
-    }
-};
-
-// =============================================
-//  TUX KID PAINT LOGIC
-// =============================================
-let tuxCanvas = null;
-let tuxCtx = null;
-let tuxTool = 'brush';
-let tuxColor = '#FF4757';
-let tuxSize = 10;
-let tuxStamp = 'penguin';
-let tuxMagicType = 'rainbow_brush';
-let tuxIsDrawing = false;
-let tuxLastPos = null;
-let rainbowHue = 0;
-let tuxHistory = [];
-let tuxHistoryIndex = -1;
-
-const tuxStampImages = {};
-const stampSvgs = {
-    penguin: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><ellipse cx="50" cy="55" rx="35" ry="40" fill="#222"/><ellipse cx="50" cy="58" rx="25" ry="32" fill="#fff"/><ellipse cx="50" cy="30" rx="20" ry="18" fill="#222"/><ellipse cx="48" cy="28" rx="14" ry="14" fill="#fff"/><ellipse cx="52" cy="28" rx="14" ry="14" fill="#fff"/><circle cx="43" cy="25" r="4" fill="#000"/><circle cx="57" cy="25" r="4" fill="#000"/><polygon points="45,34 55,34 50,42" fill="#FFA500"/><ellipse cx="30" cy="55" rx="8" ry="20" fill="#222" transform="rotate(-15 30 55)"/><ellipse cx="70" cy="55" rx="8" ry="20" fill="#222" transform="rotate(15 70 55)"/><ellipse cx="35" cy="90" rx="14" ry="6" fill="#FFA500"/><ellipse cx="65" cy="90" rx="14" ry="6" fill="#FFA500"/></svg>`,
-    robot: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><rect x="25" y="30" width="50" height="45" rx="10" fill="#7f8c8d" stroke="#2c3e50" stroke-width="3"/><rect x="35" y="15" width="30" height="15" fill="#95a5a6" stroke="#2c3e50" stroke-width="3"/><circle cx="42" cy="22" r="4" fill="#e74c3c"/><circle cx="58" cy="22" r="4" fill="#3498db"/><line x1="50" y1="15" x2="50" y2="5" stroke="#2c3e50" stroke-width="4"/><circle cx="50" cy="4" r="5" fill="#f1c40f"/><rect x="32" y="42" width="12" height="8" rx="2" fill="#34495e"/><rect x="56" y="42" width="12" height="8" rx="2" fill="#34495e"/><circle cx="38" cy="46" r="3" fill="#2ecc71"/><circle cx="62" cy="46" r="3" fill="#2ecc71"/><rect x="40" y="58" width="20" height="6" rx="2" fill="#bdc3c7" stroke="#2c3e50" stroke-width="2"/><rect x="15" y="42" width="10" height="20" rx="3" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/><rect x="75" y="42" width="10" height="20" rx="3" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/></svg>`,
-    dino: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><path d="M 20 80 Q 25 35 45 35 Q 65 35 70 20 Q 80 15 85 25 Q 90 35 75 45 L 70 55 Q 75 80 50 85 Q 35 85 20 80 Z" fill="#2ecc71" stroke="#27ae60" stroke-width="3"/><circle cx="78" cy="26" r="3" fill="#000"/><path d="M 76 34 Q 82 34 80 38" fill="none" stroke="#000" stroke-width="2"/><path d="M 30 82 L 32 92" stroke="#27ae60" stroke-width="6" stroke-linecap="round"/><path d="M 45 84 L 47 94" stroke="#27ae60" stroke-width="6" stroke-linecap="round"/><path d="M 70 55 L 80 57" stroke="#27ae60" stroke-width="4" stroke-linecap="round"/><polygon points="35,42 30,35 40,38" fill="#e67e22"/><polygon points="45,45 42,37 50,41" fill="#e67e22"/><polygon points="55,50 54,42 61,46" fill="#e67e22"/></svg>`,
-    rocket: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><path d="M 50 10 Q 70 45 70 70 L 30 70 Q 30 45 50 10 Z" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/><path d="M 50 10 Q 60 25 50 35 Q 40 25 50 10 Z" fill="#e74c3c"/><circle cx="50" cy="50" r="10" fill="#3498db" stroke="#2980b9" stroke-width="3"/><path d="M 30 70 L 15 85 L 30 80 Z" fill="#e67e22"/><path d="M 70 70 L 85 85 L 70 80 Z" fill="#e67e22"/><path d="M 40 70 L 50 90 L 60 70 Z" fill="#f1c40f"/><path d="M 45 75 L 50 95 L 55 75 Z" fill="#e74c3c"/></svg>`,
-    star: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><polygon points="50,5 64,36 98,36 70,57 81,91 50,70 19,91 30,57 2,36 36,36" fill="#f1c40f" stroke="#d35400" stroke-width="3"/><circle cx="40" cy="45" r="4" fill="#000"/><circle cx="60" cy="45" r="4" fill="#000"/><path d="M 42 55 Q 50 62 58 55" fill="none" stroke="#d35400" stroke-width="3" stroke-linecap="round"/></svg>`,
-    spark: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><path d="M 50 0 Q 50 50 100 50 Q 50 50 50 100 Q 50 50 0 50 Q 50 50 50 0 Z" fill="#00FF88"/><circle cx="50" cy="50" r="10" fill="#fff"/></svg>`,
-    heart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80"><path d="M 50 85 C 0 50 15 15 50 40 C 85 15 100 50 50 85 Z" fill="#ff4757" stroke="#d63031" stroke-width="3"/><ellipse cx="38" cy="38" rx="8" ry="4" fill="#fff" opacity="0.6" transform="rotate(-30 38 38)"/></svg>`
-};
-
-function loadStampImages() {
-    for (const [key, svgStr] of Object.entries(stampSvgs)) {
-        if (!tuxStampImages[key]) {
-            const img = new Image();
-            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-            tuxStampImages[key] = img;
-        }
-    }
-}
-
-function initTuxPaintCanvas() {
-    tuxCanvas = document.getElementById('tuxPaintCanvas');
-    if (!tuxCanvas) return;
-    tuxCtx = tuxCanvas.getContext('2d');
-    loadStampImages();
-
-    const resizeTuxCanvas = () => {
-        if (!tuxCanvas?.parentElement) return;
-        const rect = tuxCanvas.parentElement.getBoundingClientRect();
-
-        // Save current canvas content
-        const tempCanvas = document.createElement('canvas');
-        tempCanvas.width = tuxCanvas.width;
-        tempCanvas.height = tuxCanvas.height;
-        const tempCtx = tempCanvas.getContext('2d');
-        tempCtx.drawImage(tuxCanvas, 0, 0);
-
-        tuxCanvas.width = rect.width;
-        tuxCanvas.height = rect.height;
-
-        // Fill canvas white
-        tuxCtx.fillStyle = '#FFFFFF';
-        tuxCtx.fillRect(0, 0, tuxCanvas.width, tuxCanvas.height);
-
-        // Draw back saved content
-        tuxCtx.drawImage(tempCanvas, 0, 0);
-        tuxSavePaintState();
-    };
-
-    if (!globalThis.tuxResizeAttached) {
-        globalThis.addEventListener('resize', resizeTuxCanvas);
-        globalThis.tuxResizeAttached = true;
-    }
-    setTimeout(resizeTuxCanvas, 50);
-
-    const getTuxPos = (e) => {
-        let clientX = e.clientX;
-        let clientY = e.clientY;
-        if (e.touches && e.touches.length > 0) {
-            clientX = e.touches[0].clientX;
-            clientY = e.touches[0].clientY;
-        }
-        const rect = tuxCanvas.getBoundingClientRect();
-        return {
-            x: clientX - rect.left,
-            y: clientY - rect.top
-        };
-    };
-
-    const handleTuxDown = (e) => {
-        tuxIsDrawing = true;
-        const pos = getTuxPos(e);
-        tuxLastPos = pos;
-
-        if (tuxTool === 'stamp') {
-            drawTuxStamp(pos.x, pos.y);
-            playStampPlopSound();
-            tuxSavePaintState();
-            tuxIsDrawing = false;
-        } else if (tuxTool === 'eraser') {
-            eraseTuxStroke(pos.x, pos.y);
-            playEraserScrapeSound();
-        } else if (tuxTool === 'magic') {
-            drawTuxMagicStroke(pos.x, pos.y);
-            playMagicSparkleSound();
-        } else {
-            tuxCtx.beginPath();
-            tuxCtx.arc(pos.x, pos.y, tuxSize / 2, 0, Math.PI * 2);
-            tuxCtx.fillStyle = tuxColor === 'rainbow' ? getRainbowColor() : tuxColor;
-            tuxCtx.fill();
-            playBrushDrawSound();
-        }
-    };
-
-    const handleTuxMove = (e) => {
-        if (!tuxIsDrawing) return;
-        if (e.cancelable) e.preventDefault();
-        const pos = getTuxPos(e);
-
-        if (tuxTool === 'brush') {
-            tuxCtx.beginPath();
-            tuxCtx.strokeStyle = tuxColor === 'rainbow' ? getRainbowColor() : tuxColor;
-            tuxCtx.lineWidth = tuxSize;
-            tuxCtx.lineCap = 'round';
-            tuxCtx.lineJoin = 'round';
-            tuxCtx.moveTo(tuxLastPos.x, tuxLastPos.y);
-            tuxCtx.lineTo(pos.x, pos.y);
-            tuxCtx.stroke();
-            playBrushDrawSound();
-        } else if (tuxTool === 'eraser') {
-            eraseTuxStroke(pos.x, pos.y);
-            playEraserScrapeSound();
-        } else if (tuxTool === 'magic') {
-            drawTuxMagicStroke(pos.x, pos.y);
-            playMagicSparkleSound();
-        }
-        tuxLastPos = pos;
-    };
-
-    const handleTuxUp = () => {
-        if (tuxIsDrawing) {
-            tuxIsDrawing = false;
-            tuxSavePaintState();
-        }
-    };
-
-    tuxCanvas.onmousedown = handleTuxDown;
-    tuxCanvas.onmousemove = handleTuxMove;
-    tuxCanvas.onmouseup = handleTuxUp;
-    tuxCanvas.onmouseout = handleTuxUp;
-
-    tuxCanvas.ontouchstart = (e) => { handleTuxDown(e); };
-    tuxCanvas.ontouchmove = (e) => { handleTuxMove(e); };
-    tuxCanvas.ontouchend = handleTuxUp;
-}
-
-function getRainbowColor() {
-    rainbowHue = (rainbowHue + 4) % 360;
-    return `hsl(${rainbowHue}, 100%, 50%)`;
-}
-
-function drawTuxStamp(x, y) {
-    const img = tuxStampImages[tuxStamp];
-    if (img?.complete) {
-        const stampW = 50 + tuxSize * 1.5;
-        const stampH = 50 + tuxSize * 1.5;
-        tuxCtx.drawImage(img, x - stampW / 2, y - stampH / 2, stampW, stampH);
-    }
-}
-
-function eraseTuxStroke(x, y) {
-    tuxCtx.beginPath();
-    tuxCtx.arc(x, y, tuxSize * 1.6, 0, Math.PI * 2);
-    tuxCtx.fillStyle = '#FFFFFF';
-    tuxCtx.fill();
-}
-
-function drawTuxMagicStroke(x, y) {
-    if (tuxMagicType === 'rainbow_brush') {
-        tuxCtx.beginPath();
-        tuxCtx.strokeStyle = getRainbowColor();
-        tuxCtx.lineWidth = tuxSize * 1.8;
-        tuxCtx.lineCap = 'round';
-        tuxCtx.lineJoin = 'round';
-        tuxCtx.moveTo(tuxLastPos.x, tuxLastPos.y);
-        tuxCtx.lineTo(x, y);
-        tuxCtx.stroke();
-    } else if (tuxMagicType === 'starry_trail') {
-        const r = 4 + (window.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * 8;
-        tuxCtx.save();
-        tuxCtx.translate(x, y);
-        tuxCtx.beginPath();
-        tuxCtx.fillStyle = getRainbowColor();
-        for (let i = 0; i < 5; i++) {
-            tuxCtx.lineTo(0, -r);
-            tuxCtx.rotate(Math.PI / 5);
-            tuxCtx.lineTo(0, -r / 2);
-            tuxCtx.rotate(Math.PI / 5);
-        }
-        tuxCtx.closePath();
-        tuxCtx.fill();
-        tuxCtx.restore();
-    } else if (tuxMagicType === 'bubble_spray') {
-        const getRand = () => window.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
-        const count = 2 + Math.floor(getRand() * 4);
-        tuxCtx.fillStyle = `rgba(${Math.floor(getRand() * 200)}, ${Math.floor(getRand() * 200)}, 255, 0.45)`;
-        tuxCtx.strokeStyle = 'rgba(255,255,255,0.7)';
-        tuxCtx.lineWidth = 1;
-        for (let i = 0; i < count; i++) {
-            const rx = x + (getRand() - 0.5) * 30;
-            const ry = y + (getRand() - 0.5) * 30;
-            const radius = 2 + getRand() * 6;
-            tuxCtx.beginPath();
-            tuxCtx.arc(rx, ry, radius, 0, Math.PI * 2);
-            tuxCtx.fill();
-            tuxCtx.stroke();
-        }
-    }
-}
-
-function tuxSavePaintState() {
-    if (!tuxCanvas) return;
-    tuxHistory = tuxHistory.slice(0, tuxHistoryIndex + 1);
-    tuxHistory.push(tuxCanvas.toDataURL());
-    if (tuxHistory.length > 25) {
-        tuxHistory.shift();
-    }
-    tuxHistoryIndex = tuxHistory.length - 1;
-}
-
-globalThis.tuxUndo = () => {
-    if (tuxHistoryIndex > 0) {
-        tuxHistoryIndex--;
-        tuxRestoreState(tuxHistory[tuxHistoryIndex]);
-        playTone(320, 'sine', 0.08, 0.1);
-    }
-};
-
-globalThis.tuxRedo = () => {
-    if (tuxHistoryIndex < tuxHistory.length - 1) {
-        tuxHistoryIndex++;
-        tuxRestoreState(tuxHistory[tuxHistoryIndex]);
-        playTone(420, 'sine', 0.08, 0.1);
-    }
-};
-
-function tuxRestoreState(dataUrl) {
-    if (!tuxCanvas) return;
-    const img = new Image();
-    img.src = dataUrl;
-    img.onload = () => {
-        tuxCtx.fillStyle = '#FFFFFF';
-        tuxCtx.fillRect(0, 0, tuxCanvas.width, tuxCanvas.height);
-        tuxCtx.drawImage(img, 0, 0);
-    };
-}
-
-globalThis.tuxClear = () => {
-    if (!tuxCanvas) return;
-    tuxCtx.fillStyle = '#FFFFFF';
-    tuxCtx.fillRect(0, 0, tuxCanvas.width, tuxCanvas.height);
-    tuxSavePaintState();
-    playTone(180, 'sawtooth', 0.22, 0.12);
-};
-
-function tuxRedraw() {
-    if (tuxCanvas && kidsProfiles[activeKidIndex].drawingData) {
-        tuxRestoreState(kidsProfiles[activeKidIndex].drawingData);
-    } else {
-        tuxClear();
-    }
-}
-
-// =============================================
-//  SOUND SYNTH CUES FOR KIDS
-// =============================================
-function playChimeSound() {
-    try {
-        const baseFreq = 261.63 + activeKidIndex * 65.4; // kids pitch escalations (C4, D4, E4, F4, G4 chords)
-        playTone(baseFreq, 'sine', 0.08, 0.1);
-        setTimeout(() => playTone(baseFreq * 1.25, 'sine', 0.08, 0.1), 60);
-        setTimeout(() => playTone(baseFreq * 1.5, 'sine', 0.12, 0.1), 120);
-    } catch (e) { console.warn('playChimeSound error:', e); }
-}
-
-let drawSoundTimer = 0;
-function playBrushDrawSound() {
-    if (Date.now() - drawSoundTimer < 110) return;
-    drawSoundTimer = Date.now();
-    const freq = 450 + Math.sin(Date.now() / 25) * 100;
-    playTone(freq, 'sine', 0.06, 0.02);
-}
-
-let magicSoundTimer = 0;
-function playMagicSparkleSound() {
-    if (Date.now() - magicSoundTimer < 90) return;
-    magicSoundTimer = Date.now();
-    const freq = 750 + (window.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * 500;
-    playTone(freq, 'triangle', 0.05, 0.03);
-}
-
-function playStampPlopSound() {
-    try {
-        const ctx = getAudioContext();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(200, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(500, ctx.currentTime + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(250, ctx.currentTime + 0.25);
-
-        gain.gain.setValueAtTime(0.1, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-    } catch (e) { console.warn('playStampPlopSound error:', e); }
-}
-
-let eraserSoundTimer = 0;
-function playEraserScrapeSound() {
-    if (Date.now() - eraserSoundTimer < 95) return;
-    eraserSoundTimer = Date.now();
-    playTone(220, 'triangle', 0.06, 0.06);
-}

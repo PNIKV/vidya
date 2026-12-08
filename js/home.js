@@ -74,7 +74,19 @@ function renderHome() {
       </div>`).join('');
     }  // Stat counter
     const statEl = document.getElementById('statSessions');
-    if (statEl) statEl.textContent = SITE.sessions ? SITE.sessions.length : 0;
+    if (statEl) {
+        let totalCount = 0;
+        if (typeof curriculumData !== 'undefined' && curriculumData?.grades) {
+            totalCount += curriculumData.grades.reduce((sum, g) => sum + (g.sessions ? g.sessions.length : 0), 0);
+        }
+        if (typeof itiCurriculumData !== 'undefined' && itiCurriculumData?.phases) {
+            totalCount += itiCurriculumData.phases.reduce((sum, p) => sum + (p.modules ? p.modules.length : 0), 0);
+        }
+        if (!totalCount && SITE.sessions) {
+            totalCount = Array.isArray(SITE.sessions) ? SITE.sessions.length : Object.values(SITE.sessions).flat().length;
+        }
+        statEl.textContent = totalCount;
+    }
 
 
     // Tools grid

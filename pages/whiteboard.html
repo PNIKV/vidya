@@ -1,170 +1,256 @@
 <div id="page-whiteboard" class="page active">
     <div class="wb-page-inner">
+        <!-- HEADER BAR -->
         <div class="wb-page-hero">
-            <div style="display: flex; align-items: center; gap: 12px;">
-                <span style="font-size: 1.8rem; line-height: 1;">📟</span>
-                <div style="display: flex; flex-direction: column;">
-                    <h1
-                        style="font-size: 1.3rem; margin: 0; font-family: var(--font-head); font-weight: 800; color: var(--green); text-shadow: 0 0 10px rgba(0, 255, 136, 0.2);">
-                        Circuit Board</h1>
-                    <p style="font-size: 0.78rem; margin: 2px 0 0; color: var(--text-muted);">Place components, route
-                        tracks, and simulate in real-time</p>
+            <div class="wb-title-group">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                <div>
+                    <h1>Circuit Simulator</h1>
+                    <p>Place components, connect pins, toggle switches, and analyze circuits in real time</p>
                 </div>
             </div>
 
-            <!-- Compact Undo/Redo & Simulation Controls in title bar -->
-            <div style="display: flex; gap: 8px; align-items: center;">
-                <button class="btn-sm" onclick="wbUndo()"
-                    style="background: var(--surface2); border: 1px solid var(--border); padding: 6px 12px; font-size: 0.85rem; color: var(--text); border-radius: 6px;"
-                    title="Undo (Ctrl+Z)">↩️ Undo</button>
-                <button class="btn-sm" onclick="wbRedo()"
-                    style="background: var(--surface2); border: 1px solid var(--border); padding: 6px 12px; font-size: 0.85rem; color: var(--text); border-radius: 6px;"
-                    title="Redo (Ctrl+Y)">↪️ Redo</button>
-                <div class="wb-toolbar-divider" style="height: 24px; margin: 0 4px;"></div>
-                <button class="btn-sm" id="wbRunBtn" onclick="wbToggleRun()"
-                    style="background: var(--green); color: black; font-weight: bold; border-radius: 6px; padding: 6px 14px;">▶️
-                    Run Circuit</button>
+            <div class="wb-header-actions">
+                <button class="wb-action-btn" id="wbSoundBtn" onclick="wbToggleSound()" title="Toggle Sound Effects">
+                    🔊 Sound: On
+                </button>
+                <button class="wb-action-btn" id="wbBoardThemeBtn" onclick="wbToggleBoardTheme()" title="Switch Board Surface">
+                    🎨 Board: Auto
+                </button>
+                <div class="wb-toolbar-divider"></div>
+                <button class="wb-action-btn" onclick="wbUndo()" title="Undo (Ctrl+Z)">↩️ Undo</button>
+                <button class="wb-action-btn" onclick="wbRedo()" title="Redo (Ctrl+Y)">↪️ Redo</button>
+                <button class="wb-run-btn" id="wbRunBtn" onclick="wbToggleRun()" title="Run / Stop Simulation (Space)">
+                    ▶️ Run Circuit
+                </button>
             </div>
         </div>
 
-        <!-- Tinkercad-like PCB Toolbar -->
-        <div class="wb-toolbar" style="margin-bottom: 12px; position: relative;">
+        <!-- UNIFIED TOOLBAR -->
+        <div class="wb-toolbar">
+            <!-- Row 1: Components + Sample Presets -->
             <div class="wb-toolbar-row">
-                <span class="wb-toolbar-title"
-                    style="color: var(--cyan); font-size: 0.82rem; letter-spacing: 0.5px;">COMPONENTS:</span>
-                <button class="btn-sm" id="wbCompToggleBtn" onclick="wbToggleComponentList()"
-                    style="background: var(--cyan); color: black; font-weight: bold; font-size: 0.82rem; padding: 6px 12px; display: flex; align-items: center; gap: 6px; border: none; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
-                    🔌 Select Component <span id="wbCompArrow">▼</span>
-                </button>
-
-                <!-- Floating Glassmorphic Components Dropdown -->
-                <div id="wbComponentList" class="wb-component-list" style="display: none;">
-                    <button class="wb-comp-item" onclick="wbSelectComponent('led')"
-                        style="border-left: 4px solid #FF4757;">💡 LED</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('bulb')"
-                        style="border-left: 4px solid #FFD600;">💡 Bulb</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('resistor')"
-                        style="border-left: 4px solid #e8c396;">〰️ Resistor</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('motor')"
-                        style="border-left: 4px solid #ccc;">⚙️ Motor</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('buzzer')"
-                        style="border-left: 4px solid #9B6BFF;">🔊 Buzzer</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('ir_sensor')"
-                        style="border-left: 4px solid #00FF88;">📡 IR Sensor</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('ldr')"
-                        style="border-left: 4px solid #D4AF37;">☀️ LDR</button>
-                    <button class="wb-comp-item" onclick="wbSelectComponent('potentiometer')"
-                        style="border-left: 4px solid #555;">🎛️ Potentiometer</button>
+                <span class="wb-toolbar-label cyan">PARTS:</span>
+                <div class="wb-dropdown-wrap">
+                    <button class="wb-comp-toggle-btn" id="wbCompToggleBtn" onclick="wbToggleComponentList()">
+                        🔌 Add Component <span id="wbCompArrow">▼</span>
+                    </button>
+                    <div id="wbComponentList" class="wb-component-list" style="display: none;">
+                        <button class="wb-comp-item" onclick="wbSelectComponent('battery')" style="--comp-accent:#3B82F6;">
+                            <span class="wb-comp-preview" data-svg="battery"></span>
+                            <span>9V Battery</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('switch')" style="--comp-accent:#00D4FF;">
+                            <span class="wb-comp-preview" data-svg="switch_off"></span>
+                            <span>Switch</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('led')" style="--comp-accent:#FF4757;">
+                            <span class="wb-comp-preview" data-svg="led"></span>
+                            <span>LED</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('bulb')" style="--comp-accent:#FFD600;">
+                            <span class="wb-comp-preview" data-svg="bulb"></span>
+                            <span>Bulb</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('resistor')" style="--comp-accent:#e8c396;">
+                            <span class="wb-comp-preview" data-svg="resistor"></span>
+                            <span>Resistor</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('motor')" style="--comp-accent:#94A3B8;">
+                            <span class="wb-comp-preview" data-svg="motor"></span>
+                            <span>DC Motor</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('buzzer')" style="--comp-accent:#9B6BFF;">
+                            <span class="wb-comp-preview" data-svg="buzzer"></span>
+                            <span>Buzzer</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('ir_sensor')" style="--comp-accent:#00FF88;">
+                            <span class="wb-comp-preview" data-svg="ir_sensor"></span>
+                            <span>IR Sensor</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('ldr')" style="--comp-accent:#F59E0B;">
+                            <span class="wb-comp-preview" data-svg="ldr"></span>
+                            <span>LDR Light</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbSelectComponent('potentiometer')" style="--comp-accent:#64748B;">
+                            <span class="wb-comp-preview" data-svg="potentiometer"></span>
+                            <span>Potentiometer</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="wb-toolbar-row"
-                style="border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 2px;">
-                <span class="wb-toolbar-title"
-                    style="color: var(--orange); font-size: 0.82rem; letter-spacing: 0.5px;">TRACKS / WIRES:</span>
-                <button class="btn-sm" onclick="wbSetMode('wire', '#FF4757')"
-                    style="background: transparent; color: #FF4757; border: 1px solid #FF4757; font-size: 0.82rem; padding: 5px 10px;">+
-                    VCC Red</button>
-                <button class="btn-sm" onclick="wbSetMode('wire', '#000000')"
-                    style="background: transparent; color: #000; border: 1px solid #000; font-size: 0.82rem; padding: 5px 10px;">-
-                    GND Black</button>
-                <button class="btn-sm" onclick="wbSetMode('wire', '#00FF88')"
-                    style="background: transparent; color: #00FF88; border: 1px solid #00FF88; font-size: 0.82rem; padding: 5px 10px;">⚡
-                    Signal Green</button>
+
+                <!-- Sample Presets Dropdown -->
+                <div class="wb-dropdown-wrap">
+                    <button class="wb-preset-toggle-btn" id="wbPresetToggleBtn" onclick="wbTogglePresetList()">
+                        ✨ Sample Circuits <span id="wbPresetArrow">▼</span>
+                    </button>
+                    <div id="wbPresetList" class="wb-component-list wb-preset-list" style="display: none;">
+                        <button class="wb-comp-item" onclick="wbLoadPreset('led_basic')" style="--comp-accent:#FF4757;">
+                            <span>💡 Safe LED + Resistor</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbLoadPreset('switch_bulb')" style="--comp-accent:#FFD600;">
+                            <span>🔘 9V Battery + Switch + Bulb</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbLoadPreset('ldr_lamp')" style="--comp-accent:#F59E0B;">
+                            <span>☀️ Auto Night Lamp (LDR)</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbLoadPreset('ir_alarm')" style="--comp-accent:#00FF88;">
+                            <span>🚨 IR Obstacle Alarm</span>
+                        </button>
+                        <button class="wb-comp-item" onclick="wbLoadPreset('pot_motor')" style="--comp-accent:#00D4FF;">
+                            <span>🎛️ Dimmer Knob + Motor</span>
+                        </button>
+                    </div>
+                </div>
 
                 <div class="wb-toolbar-divider"></div>
 
-                <span class="wb-toolbar-title"
-                    style="color: var(--text-muted); width: auto; margin-right: 8px; font-size: 0.82rem;">TOOLS:</span>
-                <button class="btn-sm" onclick="wbSetMode('move', null)"
-                    style="background: #0056b3; color: white; border: 1px solid #0056b3; font-size: 0.82rem; padding: 5px 10px;">🖱️
-                    Pointer</button>
-                <button class="btn-sm" onclick="wbSetMode('pen', '#000000')"
-                    style="background: #333; color: white; font-size: 0.82rem; padding: 5px 10px;">✏️ Pen</button>
-                <button class="btn-sm" onclick="wbSetMode('erase', null)"
-                    style="background: #131629; color: white; border: 1px solid white; font-size: 0.82rem; padding: 5px 10px;">🧹
-                    Eraser</button>
-                <button class="btn-sm" onclick="wbClear()"
-                    style="background: transparent; border: 1px solid var(--red); color: var(--red); font-size: 0.82rem; padding: 5px 10px;">🗑️
-                    Clear</button>
+                <!-- Wires -->
+                <span class="wb-toolbar-label orange">WIRES:</span>
+                <button class="wb-tool-btn wb-wire-vcc" data-mode="wire" data-color="#FF4757" onclick="wbSetMode('wire', '#FF4757', this)">
+                    <span class="wb-color-dot" style="background:#FF4757;"></span> + VCC Red
+                </button>
+                <button class="wb-tool-btn wb-wire-gnd" data-mode="wire" data-color="#334155" onclick="wbSetMode('wire', '#334155', this)">
+                    <span class="wb-color-dot" style="background:#334155; border:1px solid #94A3B8;"></span> - GND Dark
+                </button>
+                <button class="wb-tool-btn wb-wire-sig" data-mode="wire" data-color="#00E676" onclick="wbSetMode('wire', '#00E676', this)">
+                    <span class="wb-color-dot" style="background:#00E676;"></span> ⚡ Signal Green
+                </button>
+
+                <div class="wb-toolbar-divider"></div>
+
+                <!-- Tools -->
+                <span class="wb-toolbar-label muted">TOOLS:</span>
+                <button class="wb-tool-btn active" id="wbToolMove" data-mode="move" onclick="wbSetMode('move', null, this)">
+                    🖱️ Pointer
+                </button>
+                <button class="wb-tool-btn" id="wbToolPen" data-mode="pen" onclick="wbSetMode('pen', null, this)">
+                    ✏️ Pen
+                </button>
+                <button class="wb-tool-btn" id="wbToolErase" data-mode="erase" onclick="wbSetMode('erase', null, this)">
+                    🧹 Eraser
+                </button>
+                <button class="wb-tool-btn wb-tool-danger" onclick="wbClear()" title="Clear all parts except Power Supply">
+                    🗑️ Clear
+                </button>
             </div>
         </div>
 
-        <!-- Deep Green PCB Canvas Container -->
+        <!-- CANVAS CONTAINER -->
         <div id="wbCanvasContainer" class="wb-canvas-container">
             <canvas id="whiteboardCanvas" class="wb-canvas"></canvas>
 
-            <!-- Glassmorphic Properties Panel -->
+            <!-- Floating Properties Panel -->
             <div id="wbPropertiesPanel" class="wb-properties-panel">
-                <h3 id="wbPropTitle">Properties</h3>
-
-                <div id="wbPropResistor" class="wb-prop-group">
-                    <label class="wb-prop-label" for="wbResistorValue">Resistance (Ohms):</label>
-                    <input type="number" id="wbResistorValue" value="220" onchange="wbUpdateComponent()"
-                        onkeyup="wbUpdateComponent()" class="wb-prop-input">
+                <div class="wb-prop-header">
+                    <h3 id="wbPropTitle">Properties</h3>
+                    <button class="wb-prop-close" onclick="wbDeselect()" title="Close (Esc)">✕</button>
                 </div>
 
+                <!-- Resistor -->
+                <div id="wbPropResistor" class="wb-prop-group">
+                    <label class="wb-prop-label" for="wbResistorValue">Resistance (Ohms):</label>
+                    <input type="number" id="wbResistorValue" value="220" min="1" onchange="wbUpdateComponent()"
+                        onkeyup="wbUpdateComponent()" class="wb-prop-input">
+                    <div class="wb-quick-chips">
+                        <button type="button" onclick="wbSetResistorPreset(100)">100Ω</button>
+                        <button type="button" onclick="wbSetResistorPreset(220)">220Ω</button>
+                        <button type="button" onclick="wbSetResistorPreset(1000)">1kΩ</button>
+                        <button type="button" onclick="wbSetResistorPreset(10000)">10kΩ</button>
+                    </div>
+                </div>
+
+                <!-- LED Color -->
+                <div id="wbPropLED" class="wb-prop-group" style="display: none;">
+                    <label class="wb-prop-label" for="wbLEDColor">LED Color:</label>
+                    <select id="wbLEDColor" onchange="wbUpdateComponent()" class="wb-prop-input">
+                        <option value="red">🔴 Red (2.0V)</option>
+                        <option value="green">🟢 Green (2.2V)</option>
+                        <option value="blue">🔵 Blue (3.0V)</option>
+                        <option value="yellow">🟡 Yellow (2.1V)</option>
+                        <option value="white">⚪ White (3.2V)</option>
+                    </select>
+                </div>
+
+                <!-- Switch -->
+                <div id="wbPropSwitch" class="wb-prop-group" style="display: none;">
+                    <label class="wb-prop-label">Switch State:</label>
+                    <button type="button" id="wbSwitchToggleBtn" onclick="wbToggleSelectedSwitch()" class="wb-prop-btn">
+                        🔘 Toggle Switch
+                    </button>
+                </div>
+
+                <!-- Bulb -->
                 <div id="wbPropBulb" class="wb-prop-group" style="display: none;">
                     <label class="wb-prop-label" for="wbBulbVoltage">Rated Voltage (V):</label>
                     <input type="range" id="wbBulbVoltage" min="1.5" max="15.0" step="0.5" value="6.0"
-                        oninput="wbUpdateComponent()" class="wb-prop-input" style="padding: 0;">
-                    <span id="wbBulbVoltageValue"
-                        style="color: var(--cyan); font-family: monospace; font-size: 0.9rem; font-weight: bold;">6.0
-                        V</span>
+                        oninput="wbUpdateComponent()" class="wb-prop-range">
+                    <span id="wbBulbVoltageValue" class="wb-prop-val">6.0 V</span>
                 </div>
 
+                <!-- Power Supply / Battery -->
                 <div id="wbPropPowerSupply" class="wb-prop-group" style="display: none;">
                     <label class="wb-prop-label" for="wbPSVoltage">Voltage (V):</label>
-                    <input type="range" id="wbPSVoltage" min="0" max="30" step="0.1" value="9"
-                        oninput="wbUpdateComponent()" class="wb-prop-input" style="padding: 0;">
-                    <span id="wbPSVoltageValue"
-                        style="color: var(--cyan); font-family: monospace; font-size: 0.9rem; font-weight: bold;">9.0
-                        V</span>
+                    <input type="range" id="wbPSVoltage" min="0" max="24" step="0.5" value="9"
+                        oninput="wbUpdateComponent()" class="wb-prop-range">
+                    <span id="wbPSVoltageValue" class="wb-prop-val">9.0 V</span>
 
-                    <label class="wb-prop-label" for="wbPSAmp" style="margin-top: 10px;">Max Current Limit (A):</label>
-                    <input type="range" id="wbPSAmp" min="0" max="5" step="0.001" value="2.000"
-                        oninput="wbUpdateComponent()" class="wb-prop-input" style="padding: 0;">
-                    <span id="wbPSAmpValue"
-                        style="color: var(--cyan); font-family: monospace; font-size: 0.9rem; font-weight: bold;">2.000
-                        A</span>
+                    <label class="wb-prop-label" for="wbPSAmp" style="margin-top: 8px;">Max Current Limit (A):</label>
+                    <input type="range" id="wbPSAmp" min="0.05" max="5" step="0.05" value="2.0"
+                        oninput="wbUpdateComponent()" class="wb-prop-range">
+                    <span id="wbPSAmpValue" class="wb-prop-val">2.00 A</span>
                 </div>
 
+                <!-- IR Sensor -->
                 <div id="wbPropIRSensor" class="wb-prop-group" style="display: none;">
-                    <label class="wb-prop-label" for="wbIRTriggerDist">Trigger Range (Potentiometer):</label>
+                    <label class="wb-prop-label" for="wbIRTriggerDist">Trigger Range:</label>
                     <input type="range" id="wbIRTriggerDist" min="30" max="200" value="100"
-                        oninput="wbUpdateComponent()" class="wb-prop-input" style="padding: 0;">
-                    <span id="wbIRTriggerValue"
-                        style="color: var(--cyan); font-family: monospace; font-size: 0.9rem; font-weight: bold;">100
-                        px</span>
+                        oninput="wbUpdateComponent()" class="wb-prop-range">
+                    <span id="wbIRTriggerValue" class="wb-prop-val">100 px</span>
                 </div>
 
+                <!-- LDR -->
                 <div id="wbPropLDR" class="wb-prop-group" style="display: none;">
                     <label class="wb-prop-label" for="wbLDRLight">Environment Light Level:</label>
                     <input type="range" id="wbLDRLight" min="0" max="100" value="50" oninput="wbUpdateComponent()"
-                        class="wb-prop-input" style="padding: 0;">
-                    <span id="wbLDRLightValue"
-                        style="color: var(--cyan); font-family: monospace; font-size: 0.9rem; font-weight: bold;">50%</span>
+                        class="wb-prop-range">
+                    <span id="wbLDRLightValue" class="wb-prop-val">50%</span>
                 </div>
 
+                <!-- Potentiometer -->
                 <div id="wbPropPotentiometer" class="wb-prop-group" style="display: none;">
                     <label class="wb-prop-label" for="wbPotKnob">Knob Position (%):</label>
                     <input type="range" id="wbPotKnob" min="0" max="100" value="50" oninput="wbUpdateComponent()"
-                        class="wb-prop-input" style="padding: 0;">
-                    <span id="wbPotKnobValue"
-                        style="color: var(--cyan); font-family: monospace; font-size: 0.9rem; font-weight: bold;">50%</span>
+                        class="wb-prop-range">
+                    <span id="wbPotKnobValue" class="wb-prop-val">50%</span>
                 </div>
 
-                <!-- Rotation & Edit Tools for Components -->
-                <div class="wb-prop-group"
-                    style="margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 15px;">
-                    <label class="wb-prop-label" for="wbRotateBtn">Component Action:</label>
-                    <button id="wbRotateBtn" class="btn-sm" onclick="wbRotateSelected()"
-                        style="background: var(--cyan); color: black; font-weight: bold; border-radius: 6px; padding: 8px; width: 100%; border: none; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                        🔄 Rotate 90°
+                <!-- Live Physics Stats Container (injected dynamically) -->
+                <div id="wbPropPhysicsMount"></div>
+
+                <!-- Repair Burnt Button -->
+                <div id="wbPropRepairWrap" class="wb-prop-group" style="display: none;">
+                    <button type="button" onclick="wbRepairSelected()" class="wb-prop-btn wb-btn-repair">
+                        🔧 Replace Burnt Part
                     </button>
                 </div>
+
+                <!-- Rotate & Delete Actions -->
+                <div class="wb-prop-actions">
+                    <button id="wbRotateBtn" class="wb-prop-btn wb-btn-rotate" onclick="wbRotateSelected()" title="Rotate 90° (R)">
+                        🔄 Rotate 90°
+                    </button>
+                    <button id="wbDeleteBtn" class="wb-prop-btn wb-btn-delete" onclick="wbDeleteSelected()" title="Delete (Del)">
+                        🗑️ Delete
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Canvas Status Bar -->
+            <div class="wb-status-bar" id="wbStatusBar">
+                <span id="wbStatusHint">🖱️ Pointer: Click a part to inspect/rotate · Drag to move · Delete key removes</span>
+                <span id="wbStatusTelemetry" class="wb-status-badge ready">⚡ Ready</span>
             </div>
         </div>
     </div>
 </div>
-
-<!-- </body>

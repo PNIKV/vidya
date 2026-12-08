@@ -3,7 +3,7 @@
    Animated background | All question types | Game UI
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
 
 /* ─── CSS Variables ──────────────────────────────────────── */
 :root {
@@ -27,8 +27,8 @@
   --text-dim:  #8A91B8;
   
   --card-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(255,107,53,0.1);
-  --font-game: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-game: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
   --radius:    24px;
   --radius-sm: 14px;
